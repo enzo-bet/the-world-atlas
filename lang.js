@@ -54,7 +54,7 @@
     sel.addEventListener("change", function () { choose(sel.value); });
     wrap.appendChild(sel);
     var logo = header.querySelector(".logo");
-    if (logo && logo.nextSibling) header.insertBefore(wrap, logo.nextSibling); else header.appendChild(wrap);
+    if (logo && logo.nextSibling) logo.parentNode.insertBefore(wrap, logo.nextSibling); else header.appendChild(wrap);
   }
 
   function loadTranslator() {
