@@ -332,6 +332,7 @@
       $("#lm").hidden = L.length <= LS.limit;
     };
     draw();
+    if (pendingScroll) { window.scrollTo(0, pendingScroll); pendingScroll = 0; }
     $("#lq").addEventListener("input", e => { LS.q = e.target.value.trim(); LS.limit = 60; draw(); });
     $("#lby").addEventListener("change", e => { LS.by = e.target.value; LS.v = ""; draw(); });
     $("#lv").addEventListener("change", e => { LS.v = e.target.value; LS.limit = 60; draw(); });
@@ -394,11 +395,23 @@
     document.title = title.replace(/_/g, " ") + " · Wikipedia · The World Atlas";
     main.innerHTML = `<p class="crumbs"><a href="#/w">📖 Wikipedia</a> ›</p><div class="hsearch wtopq"><input type="search" id="wq" placeholder="Search all of Wikipedia…" aria-label="Search Wikipedia" autocomplete="off"><div class="hres" id="wres" hidden></div></div><p class="muted pad">Loading the article from Wikipedia…</p>`;
     wsearchBox($("#wq"), $("#wres"));
-    const [s, h] = await Promise.all([json(WREST + "page/summary/" + wt(title)), text(WREST + "page/html/" + wt(title))]);
+    const A = await wikiArticle(title);
     if (shown !== my) return;
-    if (!s || !h || s.type === "https://mediawiki.org/wiki/HyperSwitch/errors/not_found") { main.querySelector(".pad").innerHTML = `There is no English Wikipedia article called “${esc(title)}”. <a href="#/ws/${encodeURIComponent(title)}">Search for it →</a>`; return; }
-    const name = s.title, url = "https://en.wikipedia.org/wiki/" + wt(name), self = name.replace(/ /g, "_");
+    if (!A) { main.querySelector(".pad").innerHTML = `There is no English Wikipedia article called “${esc(title)}”. <a href="#/ws/${encodeURIComponent(title)}">Search for it →</a>`; return; }
+    const { s, name, url } = A;
     document.title = name + " · Wikipedia · The World Atlas";
+    main.innerHTML = `<p class="crumbs"><a href="#/w">📖 Wikipedia</a> › ${esc(name)}</p><div class="hsearch wtopq"><input type="search" id="wq" placeholder="Search all of Wikipedia…" aria-label="Search Wikipedia" autocomplete="off"><div class="hres" id="wres" hidden></div></div>
+      <header class="whead"><div><h1>${esc(name)}</h1>${s.description ? `<p class="lead">${esc(s.description)}</p>` : ""}<div class="links"><a href="${url}" target="_blank" rel="noopener">Open on Wikipedia ↗</a>${s.wikibase_item ? `<a href="https://www.wikidata.org/wiki/${esc(s.wikibase_item)}" target="_blank" rel="noopener">🗂️ Wikidata</a>` : ""}</div><div id="wat"></div></div></header>` + A.layout;
+    wsearchBox($("#wq"), $("#wres"));
+    // is it in the atlases too?
+    if (s.wikibase_item) { const q = s.wikibase_item.slice(1); index().then(L => { const el = $("#wat"); if (!el || shown !== my) return; const R = L.filter(r => String(r[3]) === q);
+      if (R.length) el.innerHTML = `<div class="wrel"><p class="wrel-h">🗂️ In the atlases</p><div class="wrel-row"><div>${R.slice(0, 8).map(r => `<a class="wrel-a" style="--c:${AT[r[1]].col}" href="#/e/${r[1]}/${r[2]}/${r[3]}">${AT[r[1]].icon} ${esc(AT[r[1]].short)} › ${esc(kindName(AT[r[1]], r[2]))}</a>`).join("")}</div></div></div>`; }); }
+  }
+  // one Wikipedia article, cleaned for this site: { s: summary, name, url, layout: contents + article + credit }, or null
+  async function wikiArticle(title) {
+    const [s, h] = await Promise.all([json(WREST + "page/summary/" + wt(title)), text(WREST + "page/html/" + wt(title))]);
+    if (!s || !h || !s.title || /not_found/.test(s.type || "")) return null;
+    const name = s.title, url = "https://en.wikipedia.org/wiki/" + wt(name), self = name.replace(/ /g, "_");
     // clean the article: keep the text, tables, pictures and references; no scripts, no page colours; links stay on this site
     const doc = new DOMParser().parseFromString(h, "text/html"), body = doc.body;
     body.querySelectorAll("script,style,link,meta,iframe,object,embed,noscript,form,input,button,.mw-editsection,.navbox,.navbox-styles,.vertical-navbox,.sistersitebox,.mbox-small,.ambox,.portalbox,.noprint,.mw-empty-elt").forEach(e => e.remove());
@@ -421,14 +434,7 @@
     });
     const H = [...body.querySelectorAll("h2")].filter(x => x.id && !/^(See also|Notes|References|Further reading|External links|Sources|Citations|Bibliography|Footnotes)$/i.test(x.textContent.trim()));
     const toc = H.length > 2 ? `<nav class="wtoc"><b>Contents</b>${H.map(x => `<a href="" data-a="${esc(x.id)}">${esc(x.textContent)}</a>`).join("")}</nav>` : "";
-    const pic = s.originalimage || s.thumbnail;
-    main.innerHTML = `<p class="crumbs"><a href="#/w">📖 Wikipedia</a> › ${esc(name)}</p><div class="hsearch wtopq"><input type="search" id="wq" placeholder="Search all of Wikipedia…" aria-label="Search Wikipedia" autocomplete="off"><div class="hres" id="wres" hidden></div></div>
-      <header class="whead"><div><h1>${esc(name)}</h1>${s.description ? `<p class="lead">${esc(s.description)}</p>` : ""}<div class="links"><a href="${url}" target="_blank" rel="noopener">Open on Wikipedia ↗</a>${s.wikibase_item ? `<a href="https://www.wikidata.org/wiki/${esc(s.wikibase_item)}" target="_blank" rel="noopener">🗂️ Wikidata</a>` : ""}</div><div id="wat"></div></div></header>
-      <div class="wlay${toc ? "" : " notoc"}">${toc}<article class="wcontent">${body.innerHTML}${wcredit(name, url)}</article></div>`;
-    wsearchBox($("#wq"), $("#wres"));
-    // is it in the atlases too?
-    if (s.wikibase_item) { const q = s.wikibase_item.slice(1); index().then(L => { const el = $("#wat"); if (!el || document.title.indexOf(name) !== 0) return; const R = L.filter(r => String(r[3]) === q);
-      if (R.length) el.innerHTML = `<div class="wrel"><p class="wrel-h">🗂️ In the atlases</p><div class="wrel-row"><div>${R.slice(0, 8).map(r => `<a class="wrel-a" style="--c:${AT[r[1]].col}" href="#/e/${r[1]}/${r[2]}/${r[3]}">${AT[r[1]].icon} ${esc(AT[r[1]].short)} › ${esc(kindName(AT[r[1]], r[2]))}</a>`).join("")}</div></div></div>`; }); }
+    return { s, name, url, layout: `<div class="wlay${toc ? "" : " notoc"}">${toc}<article class="wcontent">${body.innerHTML}${wcredit(name, url)}</article></div>` };
   }
   // jumps inside an article (contents, footnotes) without changing the address
   document.addEventListener("click", e => { const a = e.target.closest("a[data-a]"); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.a); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -443,73 +449,74 @@
       <h2>The atlases</h2><ul class="alist">${ORDER.map(id => `<li><a href="#/a/${id}">${AT[id].icon} ${esc(AT[id].name)}</a>: ${esc(AT[id].desc)} (${num(AT[id].count)} entries) · <a href="${AT[id].url}" target="_blank" rel="noopener">its own site ↗</a></li>`).join("")}</ul></article>`;
   }
 
-  // ---------- the entry window ----------
-  function modal() {
-    let m = $("#emodal");
-    if (!m) { document.body.insertAdjacentHTML("beforeend", `<div id="emodal" class="emodal" hidden role="dialog" aria-modal="true" aria-label="Entry"><div class="epanel"><div class="ebar"><button type="button" class="eclose" aria-label="Close" title="Close (Esc)">×</button></div><div id="ebody"></div></div></div>`); m = $("#emodal");
-      m.addEventListener("click", e => { if (e.target === m || e.target.closest(".eclose")) closeEntry(); }); document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) closeEntry(); }); }
-    return m;
-  }
-  let back = "#/", pageTitle = "";
-  function closeEntry() { const m = $("#emodal"); if (!m || m.hidden) return; m.hidden = true; document.body.classList.remove("modal-open"); if (pageTitle) document.title = pageTitle; if (/^#\/e\//.test(location.hash)) history.replaceState(null, "", back); }
+  // ---------- one entry: a page laid out like Wikipedia's, with the atlas facts on top ----------
   const paras = t => t.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
   function articleHtml(t) {
     const lines = t.split("\n"), s = lines.findIndex(l => /^==+[^=].*==+\s*$/.test(l)); if (s < 0) return paras(t);
     let html = "", buf = []; const flush = () => { if (buf.length) { html += paras(buf.join("\n")); buf = []; } };
-    lines.slice(s).forEach(l => { const m = l.match(/^(=+)\s*(.*?)\s*=+\s*$/); if (m) { flush(); html += m[1].length <= 2 ? `<h3>${esc(m[2])}</h3>` : `<h4>${esc(m[2])}</h4>`; } else buf.push(l); });
+    lines.slice(s).forEach(l => { const m = l.match(/^(=+)\s*(.*?)\s*=+\s*$/); if (m) { flush(); html += m[1].length <= 2 ? `<h2>${esc(m[2])}</h2>` : `<h3>${esc(m[2])}</h3>`; } else buf.push(l); });
     flush(); return html.replace(/<p>\[…\]<\/p>$/, `<p class="wcut">The article continues on Wikipedia.</p>`);
   }
   async function entry(id, k, q) {
-    const a = AT[id]; if (!a || !a.K[k]) return;
-    const m = modal(), body = $("#ebody"); if (m.hidden) pageTitle = document.title;
-    m.hidden = false; m.scrollTop = 0; document.body.classList.add("modal-open"); m.style.setProperty("--c", a.col);
-    body.innerHTML = `<p class="muted pad">Loading…</p>`;
+    const a = AT[id]; if (!a || !a.K[k]) return home();
+    const my = shown;
+    main.innerHTML = `<p class="crumbs"><a href="#/">The World Atlas</a> › <a href="#/a/${id}">${a.icon} ${esc(a.short)}</a> ›</p><p class="muted pad">Loading…</p>`;
     const x = (await rows(id, k)).find(i => String(i[1]) === String(q));
-    if (!x) { body.innerHTML = `<p class="pad">This entry could not load. <a href="https://www.wikidata.org/wiki/Q${esc(q)}" target="_blank" rel="noopener">See it on Wikidata →</a></p>`; return; }
+    if (shown !== my) return;
+    if (!x) { main.querySelector(".pad").innerHTML = `This entry could not load. <a href="https://www.wikidata.org/wiki/Q${esc(q)}" target="_blank" rel="noopener">See it on Wikidata →</a>`; return; }
     const t = a.T[k] || {}, K = a.K[k], name = cap(nm(x));
-    document.title = name + " · The World Atlas";
+    document.title = name + " · " + a.short + " · The World Atlas";
     const chips = (label, v, by) => clean(v) ? `<div class="drow"><span>${esc(label)}</span><div>${clean(v).split("|").map(g => `<a class="chip" href="#/l/${id}/${k}/${encodeURIComponent(by)}/${encodeURIComponent(g)}">${esc(g)}</a>`).join("")}</div></div>` : "";
     const F = fields(a, k);
     const rowsHtml = F.filter(f => f[1] >= 0).map(([f, i]) => chips(i === 8 ? (t.person ? "Country" : "Place") : f, x[i], f)).join("") +
       (x[2] ? `<div class="drow"><span>${t.person ? "Born" : "Year"}</span><div><a class="chip" href="#/l/${id}/${k}/${encodeURIComponent(F[F.length - 1][0])}/${Math.floor(x[2] / 100) * 100}s">${yearTxt(x[2])}</a></div></div>` : "") +
       (a.NUM[k] && x[7] ? `<div class="drow"><span>${esc(a.NUM[k][0])}</span><div><b>${fmt(x[7])}${esc(a.NUM[k][1])}</b></div></div>` : "") +
       `<div class="drow"><span>Fame</span><div>Wikipedia articles in <b>${x[5]}</b> languages</div></div>`;
-    const wiki = x[4] ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(x[4].replace(/ /g, "_")) : "";
+    const wiki = x[4] ? "https://en.wikipedia.org/wiki/" + wt(x[4]) : "";
     const site = /^https?:\/\//.test(x[6] || "") ? x[6] : "";
-    body.innerHTML = `<div class="dgrid"><div class="dpic pic big" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(name)}</b>${x[3] && k !== "element" ? `<img src="${commons(x[3], 640)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>
-      <div><p class="kicker"><a href="#/a/${id}">${a.icon} ${esc(a.short)}</a> › <a href="#/l/${id}/${k}">${K[1]} ${esc(kindName(a, k))}</a></p><h2>${esc(name)}</h2>
-      <div id="eabout">${wiki ? `<p class="muted">Loading the Wikipedia text…</p>` : ""}</div><div id="erel"></div>${rowsHtml}
-      <div class="links">${x[4] ? `<a href="${wlink(x[4])}">📖 Read the full article here</a><a href="${wiki}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}<a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">🗂️ Wikidata</a>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">🌐 Official website</a>` : ""}<a href="${onAtlas(a, k, x[1])}" target="_blank" rel="noopener">${a.icon} On the ${esc(a.name)} ↗</a></div>
-      ${x[3] ? `<p class="muted small">Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener">${esc(x[3].replace(/^~/, ""))}</a> (Wikimedia Commons, free licence)</p>` : ""}
-      <p class="muted small">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the sources for anything important.</p></div></div>`;
-    const still = () => !m.hidden && $("#ebody h2") && $("#ebody h2").textContent === name;
-    if (window.INFOBOX) INFOBOX.render($("#eabout"), x[1], still);
-    // Wikipedia text kept on the atlas (or the live summary when none is kept)
-    if (wiki) json(a.url + "wiki/" + k + ".json").then(d => d && d[String(x[1])] ? { s: d[String(x[1])], full: (d._f || []).indexOf(String(x[1])) >= 0 } : null)
-      .then(o => o || fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(x[4].replace(/ /g, "_"))).then(r => r.ok ? r.json() : null).then(s => s && s.extract ? { s: s.extract, live: 1 } : null).catch(() => null))
-      .then(o => { if (!still()) return; const el = $("#eabout"); if (!o) { el.innerHTML = ""; return; }
-        el.innerHTML = `<div class="wtext">${paras(o.s)}</div>` + (o.full ? `<details class="wfull"><summary>📖 Read the whole article here</summary><div class="wbody"><p class="muted">Loading the article…</p></div></details>` : "") +
-          `<p class="wsrc">From the Wikipedia article <a href="${wiki}" target="_blank" rel="noopener">${esc(x[4])}</a>, by its many authors, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="${wiki}" target="_blank" rel="noopener">Read it on Wikipedia →</a></p>`;
-        const dt = el.querySelector("details"); if (dt) dt.addEventListener("toggle", () => { if (!dt.open || dt.dataset.l) return; dt.dataset.l = 1;
-          text(a.url + "wiki/full/" + x[1] + ".txt").then(t => { dt.querySelector(".wbody").innerHTML = t ? articleHtml(t) : `<p>The article could not load. <a href="${wiki}" target="_blank" rel="noopener">Read it on Wikipedia →</a></p>`; }); }); });
-    // related entries on the other atlases, opened here
-    json(a.url + "rel/" + k + ".json").then(d => { const L = d && d[String(x[1])]; if (!L || !L.length || !still()) return;
+    const pic = x[3] && k !== "element";
+    main.innerHTML = `<p class="crumbs"><a href="#/">The World Atlas</a> › <a href="#/a/${id}">${a.icon} ${esc(a.short)}</a> › <a href="#/l/${id}/${k}">${K[1]} ${esc(kindName(a, k))}</a></p>
+      <header class="whead ehead" style="--c:${a.col}"><div class="ehgrid"><div>
+        <p class="ekind"><a href="#/l/${id}/${k}">${K[1]} ${esc(kindName(a, k))}</a> · <a href="#/a/${id}">${a.icon} ${esc(a.short)}</a></p>
+        <h1>${esc(name)}</h1><p class="lead" id="edesc"></p>
+        <details class="efacts" open><summary>🗂️ Atlas facts</summary>${rowsHtml}</details>
+        <div class="links">${wiki ? `<a href="${wiki}" target="_blank" rel="noopener">Open on Wikipedia ↗</a>` : ""}<a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">🗂️ Wikidata</a>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">🌐 Official website</a>` : ""}<a href="${onAtlas(a, k, x[1])}" target="_blank" rel="noopener">${a.icon} On the ${esc(a.name)} ↗</a></div>
+        <div id="erel"></div></div>
+        ${pic ? `<a class="epic" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener" title="Picture: ${esc(x[3].replace(/^~/, ""))} (Wikimedia Commons, free licence)"><img src="${commons(x[3], 640)}" alt="${esc(name)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}</div></header>
+      <div id="ewiki"><p class="muted pad">${wiki ? "Loading the Wikipedia article…" : ""}</p></div>
+      <p class="muted small">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the sources for anything important.</p>`;
+    // related entries on the other atlases
+    json(a.url + "rel/" + k + ".json").then(d => { const L = d && d[String(x[1])]; if (!L || !L.length || shown !== my) return;
       const by = {}; L.filter(r => AT[r[0]]).forEach(r => (by[r[0]] = by[r[0]] || []).push(r));
       const how = ["the same entry", "named in this article", "its article names this"];
       $("#erel").innerHTML = `<div class="wrel"><p class="wrel-h">🔗 Related, from the other atlases</p>` + Object.keys(by).map(b => `<div class="wrel-row" style="--c:${AT[b].col}"><span>${AT[b].icon} ${esc(AT[b].short)}</span><div>` +
         by[b].map(r => `<a class="wrel-a${r[4] === 0 ? " same" : ""}" href="#/e/${r[0]}/${r[1]}/${r[2]}" title="${esc(how[r[4]] || "")}">${esc(r[3])}</a>`).join("") + `</div></div>`).join("") + `</div>`; });
+    // the whole Wikipedia article, live; if it can't load, the copy kept on the atlas with the Wikidata facts box
+    const A = wiki ? await wikiArticle(x[4]) : null;
+    if (shown !== my) return;
+    if (A) { if (A.s.description) $("#edesc").textContent = A.s.description; $("#ewiki").innerHTML = A.layout; return; }
+    $("#ewiki").innerHTML = `<div class="wlay notoc"><article class="wcontent"><div id="eabout"></div></article></div>`;
+    const still = () => shown === my;
+    if (window.INFOBOX) INFOBOX.render($("#eabout"), x[1], still);
+    const d = wiki ? await json(a.url + "wiki/" + k + ".json") : null; if (!still()) return;
+    const s = d && d[String(x[1])], full = s && (d._f || []).indexOf(String(x[1])) >= 0;
+    const ft = full ? await text(a.url + "wiki/full/" + x[1] + ".txt") : ""; if (!still()) return;
+    $("#eabout").innerHTML = s ? `<div class="wtext">${paras(s)}</div>${ft ? articleHtml(ft) : ""}<p class="wsrc">From the Wikipedia article <a href="${wiki}" target="_blank" rel="noopener">${esc(x[4])}</a>, by its many authors, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="${wiki}" target="_blank" rel="noopener">Read it on Wikipedia →</a></p>`
+      : `<p class="muted">There is no English Wikipedia article for this entry yet.</p>`;
   }
 
   // ---------- addresses ----------
-  let shown = "";
+  let shown = "", pendingScroll = 0; const scrollMem = {};
   function route() {
     const h = location.hash || "#/", p = h.slice(2).split("/").map(decodeURIComponent);
-    if (p[0] === "e" && p.length >= 4) { if (!shown) { shown = "#/l/" + p[1] + "/" + p[2]; list(p[1], p[2]); back = shown; setTab(p[1], AT[p[1]] && AT[p[1]].col); } entry(p[1], p[2], p[3]); return; }
-    closeEntry();
-    back = h; if (h === shown) return; shown = h; window.scrollTo(0, 0);
-    const id = (p[0] === "a" || p[0] === "l") && AT[p[1]] ? p[1] : "";
+    if (h === shown) return;
+    if (shown) scrollMem[shown] = window.scrollY;
+    shown = h; pendingScroll = scrollMem[h] || 0; window.scrollTo(0, 0);
+    const id = (p[0] === "a" || p[0] === "l" || p[0] === "e") && AT[p[1]] ? p[1] : "";
     setTab(id || (p[0] === "globe" ? "globe" : p[0] === "w" || p[0] === "ws" ? "wiki" : p[0] === "" ? "home" : ""), id ? AT[id].col : "");
-    if (p[0] === "a") atlas(p[1]); else if (p[0] === "l") list(p[1], p[2], p[3], p[4]); else if (p[0] === "s") results(p.slice(1).join("/")); else if (p[0] === "about") about(); else if (p[0] === "w") { if (p[1]) wikiPage(p.slice(1).join("/")); else wikiHome(); } else if (p[0] === "ws") wikiSearch(p.slice(1).join("/")); else home(p[0] === "globe" ? "globe" : "");
+    if (p[0] === "e" && p.length >= 4) entry(p[1], p[2], p[3]);
+    else if (p[0] === "a") { atlas(p[1]); if (pendingScroll) { window.scrollTo(0, pendingScroll); pendingScroll = 0; } }
+    else if (p[0] === "l") list(p[1], p[2], p[3], p[4]); else if (p[0] === "s") results(p.slice(1).join("/")); else if (p[0] === "about") about(); else if (p[0] === "w") { if (p[1]) wikiPage(p.slice(1).join("/")); else wikiHome(); } else if (p[0] === "ws") wikiSearch(p.slice(1).join("/")); else home(p[0] === "globe" ? "globe" : "");
   }
   // the atlases' own "#open=<list>:<id>" links work here too, with ?a=<atlas>
   const old = location.hash.match(/^#open=([\w-]+):(\d+)$/), qa = new URLSearchParams(location.search).get("a");
