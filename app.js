@@ -225,6 +225,7 @@
       ${x[3] ? `<p class="muted small">Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener">${esc(x[3].replace(/^~/, ""))}</a> (Wikimedia Commons, free licence)</p>` : ""}
       <p class="muted small">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the sources for anything important.</p></div></div>`;
     const still = () => !m.hidden && $("#ebody h2") && $("#ebody h2").textContent === name;
+    if (window.INFOBOX) INFOBOX.render($("#eabout"), x[1], still);
     // Wikipedia text kept on the atlas (or the live summary when none is kept)
     if (wiki) json(a.url + "wiki/" + k + ".json").then(d => d && d[String(x[1])] ? { s: d[String(x[1])], full: (d._f || []).indexOf(String(x[1])) >= 0 } : null)
       .then(o => o || fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(x[4].replace(/ /g, "_"))).then(r => r.ok ? r.json() : null).then(s => s && s.extract ? { s: s.extract, live: 1 } : null).catch(() => null))
