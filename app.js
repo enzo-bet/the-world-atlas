@@ -126,6 +126,11 @@
     const s = e.target.closest(".sbtn"); if (s) { const row = s.parentNode.querySelector(".srow"); row.scrollBy({ left: (s.classList.contains("l") ? -1 : 1) * row.clientWidth * 0.85, behavior: "smooth" }); }
   });
   searchBox($("#q"), $("#qres"));
+  // press / to search
+  document.addEventListener("keydown", e => { if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") && !e.ctrlKey && !e.metaKey) { e.preventDefault(); $("#q").focus(); } });
+  // recently viewed entries, kept only in this browser
+  function recent() { try { return JSON.parse(localStorage.getItem("wa-recent") || "[]"); } catch (e) { return []; } }
+  function remember(r) { try { const L = recent().filter(v => !(v[0] === r[0] && v[1] === r[1] && String(v[2]) === String(r[2]))); L.unshift(r); localStorage.setItem("wa-recent", JSON.stringify(L.slice(0, 16))); } catch (e) { } }
   $("#rnd").addEventListener("click", () => surprise());
   async function surprise(only) {
     const ids = only ? [only] : ORDER.filter(id => AT[id].kinds.length), id = ids[Math.floor(Math.random() * ids.length)], a = AT[id], k = a.kinds[Math.floor(Math.random() * a.kinds.length)];
@@ -156,7 +161,11 @@
       <div id="hbody"></div>`;
     searchBox($("#hq"), $("#hres"));
     if (tab === "globe") return globe($("#hbody"));
-    $("#hbody").innerHTML = `<section class="picks"><div class="shead"><h2>✨ Today's picks</h2><p class="muted">A different handful from across the atlases every day.</p></div><div id="picks">${skel(8)}</div></section>
+    setTimeout(() => { const c = $("#rvclear"); if (c) c.onclick = () => { try { localStorage.removeItem("wa-recent"); } catch (e) { } c.closest("section").remove(); }; });
+    const RV = recent();
+    $("#hbody").innerHTML = (RV.length ? `<section class="picks"><div class="shead"><h2>🕘 Recently viewed</h2><button type="button" class="linkbtn" id="rvclear">Clear</button></div>${strip(RV.filter(r => AT[r[0]] && AT[r[0]].K[r[1]]).map(r => { const a = AT[r[0]];
+      return `<a class="card" href="#/e/${r[0]}/${r[1]}/${r[2]}" style="--c:${a.col}"><div class="pic" style="--h:${hue(r[3])}"><span>${a.K[r[1]][1]}</span><b>${esc(r[3])}</b>${r[4] ? `<img src="${commons(r[4])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<i class="abadge">${a.icon} ${esc(a.short)}</i></div><div class="cb"><h3>${esc(r[3])}</h3><p>${esc(kindName(a, r[1]))}</p></div></a>`; }).join(""))}</section>` : "") +
+      `<section class="picks"><div class="shead"><h2>✨ Today's picks</h2><p class="muted">A different handful from across the atlases every day.</p></div><div id="picks">${skel(8)}</div></section>
       <section><div class="shead"><h2>🗂️ All 22 atlases</h2><p class="muted">Pick one, or use the tabs at the top.</p></div>
       <div class="atlases">${ORDER.map(id => { const a = AT[id]; return `<a class="atile" href="#/a/${id}" style="--c:${a.col}" data-id="${id}"><div class="mos"><i></i><i></i><i></i><i></i></div><div class="atxt"><span class="ai">${a.icon}</span><b>${esc(a.short)}</b><small>${esc(a.desc)}</small><em>${num(a.count)} entries · ${a.kinds.length} lists</em></div></a>`; }).join("")}</div></section>`;
     // today's picks: one well-known entry from each of 10 atlases, changing daily
@@ -475,16 +484,21 @@
     const wiki = x[4] ? "https://en.wikipedia.org/wiki/" + wt(x[4]) : "";
     const site = /^https?:\/\//.test(x[6] || "") ? x[6] : "";
     const pic = x[3] && k !== "element";
+    remember([id, k, x[1], name, pic ? x[3] : ""]);
     main.innerHTML = `<p class="crumbs"><a href="#/">The World Atlas</a> › <a href="#/a/${id}">${a.icon} ${esc(a.short)}</a> › <a href="#/l/${id}/${k}">${K[1]} ${esc(kindName(a, k))}</a></p>
       <header class="whead ehead" style="--c:${a.col}"><div class="ehgrid"><div>
         <p class="ekind"><a href="#/l/${id}/${k}">${K[1]} ${esc(kindName(a, k))}</a> · <a href="#/a/${id}">${a.icon} ${esc(a.short)}</a></p>
         <h1>${esc(name)}</h1><p class="lead" id="edesc"></p>
         <details class="efacts" open><summary>🗂️ Atlas facts</summary>${rowsHtml}</details>
-        <div class="links">${wiki ? `<a href="${wiki}" target="_blank" rel="noopener">Open on Wikipedia ↗</a>` : ""}<a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">🗂️ Wikidata</a>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">🌐 Official website</a>` : ""}<a href="${onAtlas(a, k, x[1])}" target="_blank" rel="noopener">${a.icon} On the ${esc(a.name)} ↗</a></div>
+        <div class="links">${wiki ? `<a href="${wiki}" target="_blank" rel="noopener">Open on Wikipedia ↗</a>` : ""}<a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">🗂️ Wikidata</a>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">🌐 Official website</a>` : ""}<a href="${onAtlas(a, k, x[1])}" target="_blank" rel="noopener">${a.icon} On the ${esc(a.name)} ↗</a><a href="" id="ecopy">🔗 Copy link</a></div>
         <div id="erel"></div></div>
         ${pic ? `<a class="epic" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener" title="Picture: ${esc(x[3].replace(/^~/, ""))} (Wikimedia Commons, free licence)"><img src="${commons(x[3], 640)}" alt="${esc(name)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}</div></header>
       <div id="ewiki"><p class="muted pad">${wiki ? "Loading the Wikipedia article…" : ""}</p></div>
       <p class="muted small">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the sources for anything important.</p>`;
+    $("#ecopy").onclick = e => { e.preventDefault(); const b = e.currentTarget; (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => { b.textContent = "✅ Link copied"; }, () => { b.textContent = location.href; }); };
+    // more from the same list, best known around this one
+    rows(id, k).then(L => { if (shown !== my) return; const i = L.indexOf(x), M = L.slice(Math.max(0, i - 4), i).concat(L.slice(i + 1, i + 13)).slice(0, 14); if (M.length < 3) return;
+      $("#ewiki").insertAdjacentHTML("afterend", `<section class="emore"><div class="shead"><h2>${K[1]} More ${esc(kindName(a, k).toLowerCase())}</h2><a href="#/l/${id}/${k}">See all ${num(L.length)} →</a></div>${strip(M.map(v => card(id, k, v, L.indexOf(v) + 1)).join(""))}</section>`); });
     // related entries on the other atlases
     json(a.url + "rel/" + k + ".json").then(d => { const L = d && d[String(x[1])]; if (!L || !L.length || shown !== my) return;
       const by = {}; L.filter(r => AT[r[0]]).forEach(r => (by[r[0]] = by[r[0]] || []).push(r));
