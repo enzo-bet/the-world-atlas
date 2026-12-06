@@ -95,7 +95,7 @@
   document.body.insertAdjacentHTML("afterbegin", `<header class="site"><div class="hrow"><a class="logo" href="#/"><span class="lg">🌐</span> THE WORLD <b>ATLAS</b></a>
     <div class="hsearch top"><input type="search" id="q" placeholder="Search all 22 atlases…" aria-label="Search all 22 atlases" autocomplete="off"><div class="hres" id="qres" hidden></div></div>
     <nav class="hnav"><a href="#/about">About</a><button type="button" id="rnd" title="Open a random entry">🎲 Surprise me</button></nav></div>
-    <nav class="atabs" id="atabs" aria-label="The atlases"><a data-t="home" href="#/" style="--c:#7cc4ff">🏠 Home</a><a data-t="globe" href="#/globe" style="--c:#56c7ff">🌍 Globe</a><span class="tsep"></span>${ORDER.map(id => `<a data-t="${id}" href="#/a/${id}" style="--c:${AT[id].col}">${AT[id].icon} ${esc(AT[id].short)}</a>`).join("")}</nav></header>`);
+    <nav class="atabs" id="atabs" aria-label="The atlases"><a data-t="home" href="#/" style="--c:#7cc4ff">🏠 Home</a><a data-t="globe" href="#/globe" style="--c:#56c7ff">🌍 Globe</a><a data-t="wiki" href="#/w" style="--c:#e9ecf8">📖 Wikipedia</a><span class="tsep"></span>${ORDER.map(id => `<a data-t="${id}" href="#/a/${id}" style="--c:${AT[id].col}">${AT[id].icon} ${esc(AT[id].short)}</a>`).join("")}</nav></header>`);
   document.body.insertAdjacentHTML("beforeend", `<footer class="site"><p><b>The World Atlas</b> puts all 22 World Atlases in one place: ${num(TOTAL)} entries in ${LISTS} lists.</p>
     <p class="fam">${ORDER.map(id => `<a href="${AT[id].url}" target="_blank" rel="noopener">${AT[id].icon} ${esc(AT[id].short)}</a>`).join("")}</p>
     <p class="muted">Facts from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0). Text from <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> by its many authors (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Pictures from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> under free licences. Map outlines from <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Check the sources for anything important.
@@ -152,7 +152,7 @@
       ${tab === "globe" ? "" : `<p class="lead">Every World Atlas fused into one. Search everything at once, open any entry with its Wikipedia article and facts box, spin the globe to see what comes from where, and jump between related entries from every atlas.</p>`}
       <div class="hsearch big"><input type="search" id="hq" placeholder="Search everything: Leonardo da Vinci, Taylor Swift, Hurricane Katrina, pizza…" aria-label="Search everything" autocomplete="off"><div class="hres" id="hres" hidden></div></div>
       ${tab === "globe" ? "" : `<p class="tries">Try: ${["Leonardo da Vinci", "Taylor Swift", "Tyrannosaurus", "Pizza", "Eiffel Tower", "Albert Einstein", "Hurricane Katrina", "Chess", "Bitcoin", "Zeus"].map(t => `<a href="#/s/${encodeURIComponent(t)}">${t}</a>`).join("")}</p>`}</section>
-      <nav class="htabs" role="tablist"><a href="#/" role="tab" aria-selected="${tab !== "globe"}" class="${tab !== "globe" ? "on" : ""}">🗂️ Atlases</a><a href="#/globe" role="tab" aria-selected="${tab === "globe"}" class="${tab === "globe" ? "on" : ""}">🌍 Globe</a></nav>
+      <nav class="htabs" role="tablist"><a href="#/" role="tab" aria-selected="${tab !== "globe"}" class="${tab !== "globe" ? "on" : ""}">🗂️ Atlases</a><a href="#/globe" role="tab" aria-selected="${tab === "globe"}" class="${tab === "globe" ? "on" : ""}">🌍 Globe</a><a href="#/w" role="tab" aria-selected="false">📖 Wikipedia</a></nav>
       <div id="hbody"></div>`;
     searchBox($("#hq"), $("#hres"));
     if (tab === "globe") return globe($("#hbody"));
@@ -346,8 +346,93 @@
     if (!$("#sh")) return;
     $("#sc").textContent = R.length ? `${R.length}${R.length === 300 ? "+" : ""} entries in ${Object.keys(by).length} atlases` : "Nothing found. Try fewer or other words.";
     $("#sh").innerHTML = Object.keys(by)
-      .map(id => `<section class="sgrp" style="--c:${AT[id].col}"><h2>${AT[id].icon} ${esc(AT[id].short)} <small>${by[id].length}</small></h2><div class="hitgrid">${by[id].map(hitHtml).join("")}</div></section>`).join("");
+      .map(id => `<section class="sgrp" style="--c:${AT[id].col}"><h2>${AT[id].icon} ${esc(AT[id].short)} <small>${by[id].length}</small></h2><div class="hitgrid">${by[id].map(hitHtml).join("")}</div></section>`).join("") +
+      `<p class="wmore"><a href="#/ws/${encodeURIComponent(q)}">📖 Search all of Wikipedia for “${esc(q)}” →</a></p>`;
   }
+
+  // ---------- Wikipedia: every English article, read here, loaded live from Wikipedia ----------
+  const WREST = "https://en.wikipedia.org/api/rest_v1/", WSRCH = "https://en.wikipedia.org/w/rest.php/v1/search/";
+  const wt = t => encodeURIComponent(String(t).replace(/ /g, "_"));
+  const wlink = t => "#/w/" + wt(t);
+  const untag = h => String(h || "").replace(/<[^>]*>/g, "");
+  const wcard = (title, desc, img) => `<a class="card" href="${wlink(title)}"><div class="pic" style="--h:${hue(title)}"><span>📖</span><b>${esc(title)}</b>${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div><div class="cb"><h3>${esc(title)}</h3><p>${esc(desc || "") || "&nbsp;"}</p></div></a>`;
+  const wcredit = (title, url) => `<p class="wsrc">From the Wikipedia article <a href="${url}" target="_blank" rel="noopener">${esc(title)}</a>, loaded live from Wikipedia, by its many authors (<a href="${url}?action=history" target="_blank" rel="noopener">history</a>), under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Pictures: click one for its author and licence. <a href="${url}" target="_blank" rel="noopener">Read it on Wikipedia →</a></p>`;
+  function wsearchBox(inp, box) {
+    let tm, n = 0;
+    inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { const q = inp.value.trim(), me = ++n; if (!q) { box.hidden = true; return; }
+      fetch(WSRCH + "title?limit=10&q=" + encodeURIComponent(q)).then(r => r.json()).then(d => { if (me !== n) return; const P = (d && d.pages) || []; box.hidden = false;
+        box.innerHTML = P.length ? P.map(p => `<a class="hit" href="${wlink(p.title)}"><span class="hic">${p.thumbnail ? `<img src="https:${esc(p.thumbnail.url)}" alt="" referrerpolicy="no-referrer">` : "📖"}</span><span><b>${esc(p.title)}</b><small>${esc(p.description || "")}</small></span></a>`).join("") + `<a class="hit all" href="#/ws/${encodeURIComponent(q)}">Search Wikipedia for “${esc(q)}” →</a>` : `<p class="muted pad">Nothing found.</p>`; }).catch(() => {}); }, 180); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && inp.value.trim()) { box.hidden = true; location.hash = "#/ws/" + encodeURIComponent(inp.value.trim()); } if (e.key === "Escape") box.hidden = true; });
+  }
+  const wtop = (sub) => `<section class="whero"><p class="kicker">📖 Every English Wikipedia article, about 7 million, loaded live from Wikipedia</p><h1>Wikipedia, <span class="grad">read here</span></h1>
+    <div class="hsearch big"><input type="search" id="wq" placeholder="Search all of Wikipedia…" aria-label="Search Wikipedia" autocomplete="off"><div class="hres" id="wres" hidden></div></div>${sub || ""}</section>`;
+  function wikiHome() {
+    document.title = "Wikipedia · The World Atlas";
+    main.innerHTML = wtop(`<p class="tries">Try: ${["Moon landing", "Ancient Egypt", "Black hole", "The Beatles", "Photosynthesis", "Roman Empire", "Internet", "Mount Everest"].map(t => `<a href="${wlink(t)}">${t}</a>`).join("")}<a href="#/w/Special:Random" id="wrnd">🎲 Random article</a></p>`) +
+      `<div id="wfeed"><p class="muted center">Loading today's Wikipedia…</p></div>`;
+    wsearchBox($("#wq"), $("#wres"));
+    $("#wrnd").onclick = e => { e.preventDefault(); fetch(WREST + "page/random/summary").then(r => r.json()).then(s => { location.hash = wlink(s.title); }).catch(() => {}); };
+    const d = new Date(), ymd = d.getUTCFullYear() + "/" + String(d.getUTCMonth() + 1).padStart(2, "0") + "/" + String(d.getUTCDate()).padStart(2, "0");
+    json(WREST + "feed/featured/" + ymd).then(f => { const el = $("#wfeed"); if (!el) return; if (!f) { el.innerHTML = ""; return; }
+      const t = f.tfa, M = ((f.mostread && f.mostread.articles) || []).filter(a => !/^(Main_Page|Special:)/.test(a.title)).slice(0, 16), O = (f.onthisday || []).slice(0, 6), img = f.image;
+      el.innerHTML = (t ? `<section><div class="shead"><h2>⭐ Today's featured article</h2></div><a class="wtfa" href="${wlink(t.titles.normalized)}">${t.thumbnail ? `<img src="${esc(t.thumbnail.source)}" alt="" referrerpolicy="no-referrer">` : ""}<div><h3>${esc(t.titles.normalized)}</h3><p>${esc(t.extract)}</p><span>Read the article →</span></div></a></section>` : "") +
+        (M.length ? `<section><div class="shead"><h2>🔥 Most read yesterday</h2></div>${strip(M.map(a => wcard(a.titles.normalized, a.description, a.thumbnail && a.thumbnail.source)).join(""))}</section>` : "") +
+        (O.length ? `<section><div class="shead"><h2>📅 On this day</h2></div><ul class="wotd">${O.map(o => `<li><b>${o.year < 0 ? -o.year + " BC" : o.year}</b> <span>${esc(o.text)}</span> ${(o.pages || []).slice(0, 2).map(p => `<a class="chip" href="${wlink(p.titles.normalized)}">${esc(p.titles.normalized)}</a>`).join(" ")}</li>`).join("")}</ul></section>` : "") +
+        (img ? `<section><div class="shead"><h2>🖼️ Picture of the day</h2></div><figure class="wpotd"><a href="${esc(img.file_page)}" target="_blank" rel="noopener"><img src="${esc((img.thumbnail || img.image).source)}" alt="" referrerpolicy="no-referrer"></a><figcaption>${esc(untag(img.description && img.description.html || img.description && img.description.text || ""))} <span class="muted">· ${esc(untag(img.artist && img.artist.html || ""))}, ${esc(img.license && img.license.type || "")} (Wikimedia Commons)</span></figcaption></figure></section>` : "") +
+        `<p class="wsrc">From Wikipedia's main page feed, by Wikipedia's many authors, under CC BY-SA 4.0.</p>`; });
+  }
+  async function wikiSearch(q) {
+    document.title = "“" + q + "” · Wikipedia · The World Atlas";
+    main.innerHTML = wtop() + `<h2 class="lh">Wikipedia articles for “${esc(q)}”</h2><div class="wlist" id="wl"><p class="muted">Searching Wikipedia…</p></div>`;
+    $("#wq").value = q; wsearchBox($("#wq"), $("#wres"));
+    const d = await fetch(WSRCH + "page?limit=40&q=" + encodeURIComponent(q)).then(r => r.json()).catch(() => null); const el = $("#wl"); if (!el) return;
+    const P = (d && d.pages) || [];
+    el.innerHTML = P.length ? P.map(p => `<a class="wrow" href="${wlink(p.title)}">${p.thumbnail ? `<img src="https:${esc(p.thumbnail.url)}" alt="" referrerpolicy="no-referrer">` : `<span>📖</span>`}<div><b>${esc(p.title)}</b>${p.description ? `<small>${esc(p.description)}</small>` : ""}<p>${esc(untag(p.excerpt))}…</p></div></a>`).join("") : `<p>Nothing found. Try other words.</p>`;
+  }
+  async function wikiPage(title) { const my = shown;
+    if (/^Special:Random$/i.test(title)) { const s = await fetch(WREST + "page/random/summary").then(r => r.json()).catch(() => null); if (s) location.replace(wlink(s.title)); return; }
+    document.title = title.replace(/_/g, " ") + " · Wikipedia · The World Atlas";
+    main.innerHTML = `<p class="crumbs"><a href="#/w">📖 Wikipedia</a> ›</p><div class="hsearch wtopq"><input type="search" id="wq" placeholder="Search all of Wikipedia…" aria-label="Search Wikipedia" autocomplete="off"><div class="hres" id="wres" hidden></div></div><p class="muted pad">Loading the article from Wikipedia…</p>`;
+    wsearchBox($("#wq"), $("#wres"));
+    const [s, h] = await Promise.all([json(WREST + "page/summary/" + wt(title)), text(WREST + "page/html/" + wt(title))]);
+    if (shown !== my) return;
+    if (!s || !h || s.type === "https://mediawiki.org/wiki/HyperSwitch/errors/not_found") { main.querySelector(".pad").innerHTML = `There is no English Wikipedia article called “${esc(title)}”. <a href="#/ws/${encodeURIComponent(title)}">Search for it →</a>`; return; }
+    const name = s.title, url = "https://en.wikipedia.org/wiki/" + wt(name), self = name.replace(/ /g, "_");
+    document.title = name + " · Wikipedia · The World Atlas";
+    // clean the article: keep the text, tables, pictures and references; no scripts, no page colours; links stay on this site
+    const doc = new DOMParser().parseFromString(h, "text/html"), body = doc.body;
+    body.querySelectorAll("script,style,link,meta,iframe,object,embed,noscript,form,input,button,.mw-editsection,.navbox,.navbox-styles,.vertical-navbox,.sistersitebox,.mbox-small,.ambox,.portalbox,.noprint,.mw-empty-elt").forEach(e => e.remove());
+    body.querySelectorAll("*").forEach(e => {
+      [...e.attributes].forEach(a => { const n = a.name.toLowerCase(); if (n.startsWith("on") || n === "data-mw" || n === "about" || n === "typeof" || n === "srcdoc") e.removeAttribute(a.name); });
+      if (e.id) e.id = "w-" + e.id;
+      if (e.style && e.getAttribute("style")) { ["background", "background-color", "background-image", "color", "border-color"].forEach(p => e.style.removeProperty(p)); }
+      if (e.hasAttribute("bgcolor")) e.removeAttribute("bgcolor");
+    });
+    body.querySelectorAll("img").forEach(i => { ["src", "srcset"].forEach(at => { const v = i.getAttribute(at); if (v) i.setAttribute(at, v.replace(/(^|,\s*)\/\//g, "$1https://")); }); i.setAttribute("loading", "lazy"); i.setAttribute("referrerpolicy", "no-referrer"); });
+    body.querySelectorAll("a[href]").forEach(a => {
+      let href = a.getAttribute("href");
+      if (href.startsWith("./")) { const [t, frag] = href.slice(2).split("#"), tt = decodeURIComponent(t);
+        if (tt === self && frag) { a.setAttribute("href", ""); a.dataset.a = "w-" + decodeURIComponent(frag); }
+        else if (/^(File|Image|Category|Help|Special|Template|Wikipedia|Portal|Talk|User|Module|Draft|MediaWiki|TimedText|WP|Wiktionary|wikt|Commons|Wikisource|Wikiquote|Wikibooks|Wikinews|Wikivoyage|Wikispecies|Meta|[a-z]{2,3})( talk)?:/.test(tt)) { a.href = "https://en.wikipedia.org/wiki/" + t + (frag ? "#" + frag : ""); a.target = "_blank"; a.rel = "noopener"; }
+        else a.setAttribute("href", "#/w/" + encodeURIComponent(tt)); }
+      else if (href.startsWith("#")) { a.setAttribute("href", ""); a.dataset.a = "w-" + decodeURIComponent(href.slice(1)); }
+      else if (/^(https?:)?\/\//.test(href)) { if (href.startsWith("//")) a.href = "https:" + href; a.target = "_blank"; a.rel = "noopener nofollow"; }
+      else a.removeAttribute("href");
+    });
+    const H = [...body.querySelectorAll("h2")].filter(x => x.id && !/^(See also|Notes|References|Further reading|External links|Sources|Citations|Bibliography|Footnotes)$/i.test(x.textContent.trim()));
+    const toc = H.length > 2 ? `<nav class="wtoc"><b>Contents</b>${H.map(x => `<a href="" data-a="${esc(x.id)}">${esc(x.textContent)}</a>`).join("")}</nav>` : "";
+    const pic = s.originalimage || s.thumbnail;
+    main.innerHTML = `<p class="crumbs"><a href="#/w">📖 Wikipedia</a> › ${esc(name)}</p><div class="hsearch wtopq"><input type="search" id="wq" placeholder="Search all of Wikipedia…" aria-label="Search Wikipedia" autocomplete="off"><div class="hres" id="wres" hidden></div></div>
+      <header class="whead"><div><h1>${esc(name)}</h1>${s.description ? `<p class="lead">${esc(s.description)}</p>` : ""}<div class="links"><a href="${url}" target="_blank" rel="noopener">Open on Wikipedia ↗</a>${s.wikibase_item ? `<a href="https://www.wikidata.org/wiki/${esc(s.wikibase_item)}" target="_blank" rel="noopener">🗂️ Wikidata</a>` : ""}</div><div id="wat"></div></div></header>
+      <div class="wlay${toc ? "" : " notoc"}">${toc}<article class="wcontent">${body.innerHTML}${wcredit(name, url)}</article></div>`;
+    wsearchBox($("#wq"), $("#wres"));
+    // is it in the atlases too?
+    if (s.wikibase_item) { const q = s.wikibase_item.slice(1); index().then(L => { const el = $("#wat"); if (!el || document.title.indexOf(name) !== 0) return; const R = L.filter(r => String(r[3]) === q);
+      if (R.length) el.innerHTML = `<div class="wrel"><p class="wrel-h">🗂️ In the atlases</p><div class="wrel-row"><div>${R.slice(0, 8).map(r => `<a class="wrel-a" style="--c:${AT[r[1]].col}" href="#/e/${r[1]}/${r[2]}/${r[3]}">${AT[r[1]].icon} ${esc(AT[r[1]].short)} › ${esc(kindName(AT[r[1]], r[2]))}</a>`).join("")}</div></div></div>`; }); }
+  }
+  // jumps inside an article (contents, footnotes) without changing the address
+  document.addEventListener("click", e => { const a = e.target.closest("a[data-a]"); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.a); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+
   function about() {
     document.title = "About · The World Atlas";
     main.innerHTML = `<article class="prose"><h1>About The World Atlas</h1>
@@ -394,7 +479,7 @@
     body.innerHTML = `<div class="dgrid"><div class="dpic pic big" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(name)}</b>${x[3] && k !== "element" ? `<img src="${commons(x[3], 640)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>
       <div><p class="kicker"><a href="#/a/${id}">${a.icon} ${esc(a.short)}</a> › <a href="#/l/${id}/${k}">${K[1]} ${esc(kindName(a, k))}</a></p><h2>${esc(name)}</h2>
       <div id="eabout">${wiki ? `<p class="muted">Loading the Wikipedia text…</p>` : ""}</div><div id="erel"></div>${rowsHtml}
-      <div class="links">${wiki ? `<a href="${wiki}" target="_blank" rel="noopener">📖 Wikipedia</a>` : ""}<a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">🗂️ Wikidata</a>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">🌐 Official website</a>` : ""}<a href="${onAtlas(a, k, x[1])}" target="_blank" rel="noopener">${a.icon} On the ${esc(a.name)} ↗</a></div>
+      <div class="links">${x[4] ? `<a href="${wlink(x[4])}">📖 Read the full article here</a><a href="${wiki}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}<a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">🗂️ Wikidata</a>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">🌐 Official website</a>` : ""}<a href="${onAtlas(a, k, x[1])}" target="_blank" rel="noopener">${a.icon} On the ${esc(a.name)} ↗</a></div>
       ${x[3] ? `<p class="muted small">Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener">${esc(x[3].replace(/^~/, ""))}</a> (Wikimedia Commons, free licence)</p>` : ""}
       <p class="muted small">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the sources for anything important.</p></div></div>`;
     const still = () => !m.hidden && $("#ebody h2") && $("#ebody h2").textContent === name;
@@ -423,8 +508,8 @@
     closeEntry();
     back = h; if (h === shown) return; shown = h; window.scrollTo(0, 0);
     const id = (p[0] === "a" || p[0] === "l") && AT[p[1]] ? p[1] : "";
-    setTab(id || (p[0] === "globe" ? "globe" : p[0] === "" ? "home" : ""), id ? AT[id].col : "");
-    if (p[0] === "a") atlas(p[1]); else if (p[0] === "l") list(p[1], p[2], p[3], p[4]); else if (p[0] === "s") results(p.slice(1).join("/")); else if (p[0] === "about") about(); else home(p[0] === "globe" ? "globe" : "");
+    setTab(id || (p[0] === "globe" ? "globe" : p[0] === "w" || p[0] === "ws" ? "wiki" : p[0] === "" ? "home" : ""), id ? AT[id].col : "");
+    if (p[0] === "a") atlas(p[1]); else if (p[0] === "l") list(p[1], p[2], p[3], p[4]); else if (p[0] === "s") results(p.slice(1).join("/")); else if (p[0] === "about") about(); else if (p[0] === "w") { if (p[1]) wikiPage(p.slice(1).join("/")); else wikiHome(); } else if (p[0] === "ws") wikiSearch(p.slice(1).join("/")); else home(p[0] === "globe" ? "globe" : "");
   }
   // the atlases' own "#open=<list>:<id>" links work here too, with ?a=<atlas>
   const old = location.hash.match(/^#open=([\w-]+):(\d+)$/), qa = new URLSearchParams(location.search).get("a");

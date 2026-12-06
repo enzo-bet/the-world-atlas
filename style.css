@@ -148,3 +148,43 @@ footer.site{border-top:1px solid var(--line);padding:24px 20px 40px;text-align:c
 .fam a{display:inline-block;margin:3px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--tx);font-size:12.5px}
 #wmd-lang select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit;font-size:13px}
 @media(max-width:640px){.hrow{flex-wrap:wrap}.hsearch.top{order:3;max-width:none;flex-basis:100%}.hnav button{padding:6px 8px}.ahtxt{padding:20px}.amos{inset:0;opacity:.18;-webkit-mask-image:none;mask-image:none}.gjump{top:140px}}
+
+/* Wikipedia, read here */
+.whero{text-align:center;padding:26px 0 8px}.whero h1{font-size:clamp(30px,5vw,52px);margin:6px 0 16px}.whero .hsearch{max-width:720px;margin:0 auto}
+.wmore{margin:26px 0 0;font-weight:600}
+.hic img{width:28px;height:28px;object-fit:cover;border-radius:6px;display:block}
+.wtfa{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;color:var(--tx);transition:border-color .15s}.wtfa:hover{border-color:var(--ac)}
+.wtfa img{width:100%;height:220px;object-fit:cover;border-radius:14px}.wtfa h3{font-size:26px;margin:4px 0 8px}.wtfa p{color:#c9d0e8;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.wtfa span{color:var(--ac);font-weight:600}
+@media(max-width:700px){.wtfa{grid-template-columns:1fr}}
+.wotd{list-style:none;padding:0;margin:0;display:grid;gap:8px}.wotd li{padding:10px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}.wotd li>b{color:var(--ac);margin-right:6px}.wotd .chip{margin-left:4px}
+.wpotd{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}.wpotd img{width:100%;max-height:520px;object-fit:cover;display:block}.wpotd figcaption{padding:10px 14px;font-size:13.5px}
+.wlist{display:grid;gap:8px}.wrow{display:flex;gap:14px;padding:12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--tx)}.wrow:hover{border-color:var(--ac)}
+.wrow img,.wrow>span{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover;display:grid;place-items:center;font-size:28px;background:var(--bg3)}.wrow b{font-size:16px}.wrow small{display:block;color:var(--mut)}.wrow p{margin:4px 0 0;font-size:13.5px;color:#c9d0e8}
+.wtopq{max-width:520px;margin:0 0 12px}
+.whead{padding:18px 22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(124,196,255,.12),#0f1530 70%);margin-bottom:16px}.whead h1{font-size:clamp(30px,5vw,46px);margin:0 0 4px}.whead .lead{margin:0;text-align:left}
+.wlay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}.wlay.notoc{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.wlay{grid-template-columns:minmax(0,1fr)}.wtoc{position:static!important;max-height:none!important}}
+.wtoc{position:sticky;top:116px;max-height:calc(100vh - 130px);overflow:auto;display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);font-size:13.5px}
+.wtoc b{margin-bottom:4px}.wtoc a{color:var(--mut);text-decoration:none;padding:3px 6px;border-radius:8px}.wtoc a:hover{color:var(--tx);background:rgba(124,196,255,.08)}
+.wcontent{max-width:900px;line-height:1.7;font-size:15.5px;overflow-wrap:break-word}
+.wcontent a{color:#8fd0ff;text-decoration:none}.wcontent a:hover{text-decoration:underline}
+.wcontent h2{font-size:28px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:120px}.wcontent h3{font-size:21px;margin:24px 0 8px;scroll-margin-top:120px}.wcontent h4{font-size:17px;margin:18px 0 6px}
+.wcontent p{margin:0 0 12px}.wcontent ul,.wcontent ol{padding-left:24px}.wcontent li{margin:3px 0}
+.wcontent img{max-width:100%;height:auto;border-radius:6px}
+.wcontent figure{margin:6px 0 14px 18px;float:right;clear:right;max-width:300px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px}
+.wcontent figure figcaption{font-size:12.5px;color:var(--mut);padding:4px 4px 2px;line-height:1.45}
+.wcontent figure[typeof~="mw:File/Frameless"],.wcontent span[typeof^="mw:File"]{display:inline-block}
+.wcontent .infobox,.wcontent table.sidebar{float:right;clear:right;margin:0 0 16px 20px;max-width:330px;width:330px!important;font-size:13px;line-height:1.45;background:#121935;border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.wcontent .infobox th,.wcontent .infobox td{padding:5px 9px;vertical-align:top;text-align:left;border-top:1px solid rgba(160,180,255,.08)}.wcontent .infobox caption,.wcontent .infobox .infobox-above{font-family:Fraunces,serif;font-size:18px;font-weight:700;padding:10px;text-align:center;background:rgba(124,196,255,.12)}
+.wcontent .infobox .infobox-image,.wcontent .infobox .infobox-image img{text-align:center}.wcontent .infobox .infobox-header{background:rgba(124,196,255,.1);text-align:center}
+@media(max-width:700px){.wcontent figure,.wcontent .infobox,.wcontent table.sidebar{float:none;margin:10px auto;max-width:100%;width:auto!important}}
+.wcontent table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto;font-size:13.5px;margin:10px 0}.wcontent .infobox{display:table}
+.wcontent table.wikitable th,.wcontent table.wikitable td{border:1px solid var(--line);padding:5px 9px}.wcontent table.wikitable th{background:rgba(124,196,255,.1)}
+.wcontent .hatnote{font-style:italic;color:var(--mut);padding-left:16px;margin:0 0 10px;font-size:14px}
+.wcontent .gallery{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.wcontent .gallerybox{width:auto!important;max-width:200px;background:var(--bg2);border-radius:10px;padding:6px}
+.wcontent .reflist,.wcontent .references,.wcontent .refbegin{font-size:12.5px;color:#c4cbe2;columns:2 340px}.wcontent sup{line-height:0}.wcontent sup.reference a{color:var(--mut)}
+.wcontent blockquote{margin:12px 0;padding:8px 16px;border-left:3px solid var(--ac);background:rgba(124,196,255,.06);border-radius:0 10px 10px 0}
+.wcontent .mwe-math-fallback-image-inline,.wcontent .mwe-math-fallback-image-display{filter:invert(.92)}
+.wcontent .thumbinner,.wcontent .tmulti{max-width:100%}
+.wcontent .wsrc{clear:both;margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+.wcontent .mw-references-wrap{clear:both}
