@@ -1,4 +1,4 @@
-/* All 22 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 23 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -21,7 +21,8 @@ window.ATLAS_META = {
     games: ["https://world-games-atlas.vercel.app/", "🎮", "World Games Atlas", "Board games, video games, toys, puzzles and players"],
     weather: ["https://world-weather-atlas.vercel.app/", "🌦️", "World Weather Atlas", "Clouds, storms, floods, heat waves and climates"],
     music: ["https://world-music-atlas-psi.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
-    brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"]
+    brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"],
+    trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -521,6 +522,28 @@ window.ATLASES = [
   company: { n: "Big companies and conglomerates", count: 236, min: 45, person: 0, f: ["Founded by", "Headquarters", "Products"] },
   mascot: { n: "Mascots, slogans and adverts", count: 97, min: 3, person: 0, f: ["For"] },
   founder: { n: "Business founders and leaders", count: 149, min: 40, person: 1, f: ["Founded", "Awards"] }
+} },
+{ id: "trades", search: "EDU_SEARCH", K: {
+    trade: ["Trades and crafts", "🧑‍🔧", "#f59e0b", "Trades"], maker: ["Famous people who worked a trade", "🧑‍🏭", "#fde68a", "Trades"],
+    handtool: ["Hand tools", "🔨", "#c08457", "Tools"], powertool: ["Power tools and machine tools", "🪚", "#f97316", "Tools"], machine: ["Construction machines", "🚜", "#facc15", "Tools"],
+    material: ["Building materials", "🧱", "#e07a5f", "Materials"], wood: ["Woods and timber", "🪵", "#a16207", "Materials"], fastener: ["Nails, screws, bolts and fasteners", "🔩", "#9ca3af", "Materials"],
+    plumbing: ["Plumbing: pipes, valves and fixtures", "🚰", "#60a5fa", "Systems"], electrical: ["Electrical wiring, plugs and connectors", "🔌", "#fbbf24", "Systems"], roof: ["Roofs", "🏠", "#ef4444", "Systems"],
+    joint: ["Woodworking joints", "🪚", "#d6a76c", "Techniques"], metal: ["Welding and metalworking", "🔥", "#fb7185", "Techniques"], knot: ["Knots", "🪢", "#86efac", "Techniques"]
+  }, G: ["Trades", "Tools", "Materials", "Systems", "Techniques"], GI: { Trades: "🧑‍🔧", Tools: "🔨", Materials: "🧱", Systems: "🚰", Techniques: "🪢" }, GN: { Trades: "The trades and crafts, and famous people who worked them", Tools: "Hand tools, power tools and construction machines", Materials: "Building materials, woods and fasteners", Systems: "Plumbing, electrical wiring and roofs", Techniques: "Woodworking joints, welding, metalworking and knots" }, NUM: {}, T: {
+  trade: { n: "Trades and crafts", count: 211, min: 6, person: 0, f: ["Tools used", "Products"] },
+  handtool: { n: "Hand tools", count: 147, min: 6, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  powertool: { n: "Power tools and machine tools", count: 92, min: 5, person: 0, f: ["Invented by", "Used for"] },
+  machine: { n: "Construction machines", count: 76, min: 5, person: 0, f: ["Invented by", "Used for"] },
+  material: { n: "Building materials", count: 301, min: 7, person: 0, f: ["Made from", "Used for"] },
+  wood: { n: "Woods and timber", count: 93, min: 4, person: 0, f: ["From the tree", "Used for"] },
+  fastener: { n: "Nails, screws, bolts and fasteners", count: 164, min: 5, person: 0, f: ["Invented by", "Made from"] },
+  plumbing: { n: "Plumbing: pipes, valves and fixtures", count: 93, min: 5, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  electrical: { n: "Electrical wiring, plugs and connectors", count: 151, min: 6, person: 0, f: ["Invented by", "Standard"] },
+  roof: { n: "Roofs", count: 55, min: 4, person: 0, f: ["Made from"] },
+  joint: { n: "Woodworking joints", count: 17, min: 2, person: 0, f: [] },
+  metal: { n: "Welding and metalworking", count: 115, min: 5, person: 0, f: ["Invented by", "Tools used"] },
+  knot: { n: "Knots", count: 12, min: 3, person: 0, f: ["Used for"] },
+  maker: { n: "Famous people who worked a trade", count: 282, min: 10, person: 1, f: ["Known for", "Awards"] }
 } },
 { id: "fashion", search: "EDU_SEARCH", K: {
     clothes: ["Clothes and garments", "👗", "#e85d9a", "Wear"], shoes: ["Shoes and hats", "👠", "#ff8a5c", "Wear"], accessory: ["Jewellery, bags and accessories", "💍", "#f2c38b", "Wear"], folk: ["Traditional dress", "👘", "#ffb347", "Wear"],
