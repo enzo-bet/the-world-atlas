@@ -1,4 +1,4 @@
-/* All 23 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 24 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -22,7 +22,8 @@ window.ATLAS_META = {
     weather: ["https://world-weather-atlas.vercel.app/", "🌦️", "World Weather Atlas", "Clouds, storms, floods, heat waves and climates"],
     music: ["https://world-music-atlas-psi.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
     brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"],
-    trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"]
+    trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"],
+    pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -606,5 +607,29 @@ window.ATLASES = [
   bridge: { n: "Bridge players", count: 108, min: 4, person: 1, f: ["Known for", "Awards"] },
   designer: { n: "Card and board game designers", count: 101, min: 3, person: 1, f: ["Notable work", "Awards"] },
   magician: { n: "Magicians and card tricksters", count: 81, min: 10, person: 1, f: ["Known for", "Awards"] }
+} },
+{ id: "pokemon", search: "EDU_SEARCH", K: {
+    grass: ["Grass Pokémon cards", "🌿", "#4ade80", "Pokémon"], fire: ["Fire Pokémon cards", "🔥", "#f97316", "Pokémon"], water: ["Water Pokémon cards", "💧", "#38bdf8", "Pokémon"], lightning: ["Lightning Pokémon cards", "⚡", "#facc15", "Pokémon"],
+    psychic: ["Psychic Pokémon cards", "🔮", "#c084fc", "Pokémon"], fighting: ["Fighting Pokémon cards", "👊", "#d97706", "Pokémon"], darkness: ["Darkness Pokémon cards", "🌑", "#64748b", "Pokémon"], metal: ["Metal Pokémon cards", "⚙️", "#94a3b8", "Pokémon"],
+    dragon: ["Dragon Pokémon cards", "🐉", "#c9a227", "Pokémon"], fairy: ["Fairy Pokémon cards", "🧚", "#f472b6", "Pokémon"], colorless: ["Colorless Pokémon cards", "⭐", "#e5e7eb", "Pokémon"],
+    trainer: ["Trainer cards", "🧢", "#60a5fa", "Trainers"], energy: ["Energy cards", "✨", "#fde047", "Trainers"],
+    set: ["Sets and expansions", "📦", "#f43f5e", "Collection"], species: ["The Pokémon", "📕", "#ef4444", "Collection"], artist: ["Card artists", "🎨", "#a78bfa", "Collection"]
+  }, G: ["Pokémon", "Trainers", "Collection"], GI: { "Pokémon": "🎴", Trainers: "🧢", Collection: "📦" }, GN: { "Pokémon": "Pokémon cards of every type", Trainers: "Trainer and Energy cards", Collection: "Sets, the Pokémon and the card artists" }, NUM: { set: ["Cards", " cards"], species: ["Cards", " cards"], artist: ["Cards drawn", " cards"] }, T: {
+  grass: { n: "Grass Pokémon cards", count: 2419, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  fire: { n: "Fire Pokémon cards", count: 1594, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  water: { n: "Water Pokémon cards", count: 2454, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  lightning: { n: "Lightning Pokémon cards", count: 1586, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  psychic: { n: "Psychic Pokémon cards", count: 2376, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  fighting: { n: "Fighting Pokémon cards", count: 1898, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  darkness: { n: "Darkness Pokémon cards", count: 1289, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  metal: { n: "Metal Pokémon cards", count: 938, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  dragon: { n: "Dragon Pokémon cards", count: 542, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  fairy: { n: "Fairy Pokémon cards", count: 238, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  colorless: { n: "Colorless Pokémon cards", count: 2209, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Stage", "Pokémon", "Card type", "Attacks", "Weakness", "Type"] },
+  trainer: { n: "Trainer cards", count: 2836, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Card number", "Series"] },
+  energy: { n: "Energy cards", count: 397, min: 0, person: 0, f: ["Set", "Rarity", "Illustrator", "Card number", "Series"] },
+  set: { n: "Sets and expansions", count: 177, min: 0, person: 0, f: ["Series", "Online code", "Released"] },
+  species: { n: "The Pokémon", count: 1025, min: 0, person: 0, f: ["Type", "Pokédex number", "Drawn by"] },
+  artist: { n: "Card artists", count: 408, min: 0, person: 0, f: ["Series", "Pokémon drawn", "Card types"] }
 } },
 ];
