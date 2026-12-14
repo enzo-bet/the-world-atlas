@@ -336,7 +336,7 @@ window.ATLASES = [
   catbreed: { n: "Cat breeds", count: 94, min: 8, person: 0, f: ["Group"] },
   horsebreed: { n: "Horse breeds", count: 164, min: 10, person: 0, f: ["Group"] },
   farmbreed: { n: "Farm animal breeds", count: 134, min: 10, person: 0, f: ["Group"] },
-  individual: { n: "Famous animals", count: 484, min: 6, person: 0, f: ["Owner", "Known for"] },
+  individual: { n: "Famous animals", count: 2286, min: 3, person: 0, f: ["Owner", "Known for", "Species", "Died"] },
   zoo: { n: "Zoos and aquariums", count: 136, min: 12, person: 0, f: ["City"] },
   mascot: { n: "Mascots", count: 30, min: 6, person: 0, f: ["Mascot of"] },
   fictionalanimal: { n: "Fictional animals", count: 119, min: 6, person: 0, f: ["Creator", "Appears in", "Franchise"] },
