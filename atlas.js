@@ -1,4 +1,4 @@
-/* All 31 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 32 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -30,7 +30,8 @@ window.ATLAS_META = {
     film: ["https://world-movie-atlas.vercel.app/", "🎬", "World Movie Atlas", "Movies, animation, actors and directors"],
     tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"],
     book: ["https://world-book-atlas.vercel.app/", "📚", "World Book Atlas", "Novels, poems, plays and the writers behind them"],
-    anime: ["https://world-anime-atlas.vercel.app/", "🌸", "World Anime and Manga Atlas", "Anime, manga, characters and voice actors"]
+    anime: ["https://world-anime-atlas.vercel.app/", "🌸", "World Anime and Manga Atlas", "Anime, manga, characters and voice actors"],
+    school: ["https://world-school-atlas.vercel.app/", "🎓", "World School Atlas", "Universities, colleges and famous schools"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -758,5 +759,14 @@ window.ATLASES = [
   studio: { n: "Animation studios", count: 195, min: 4, person: 0, f: ["Founded by", "Headquarters", "Owner"] },
   mangaka: { n: "Manga artists", count: 686, min: 5, person: 1, f: ["Notable works", "Awards"] },
   seiyu: { n: "Voice actors", count: 1107, min: 7, person: 1, f: ["Awards", "Agency"] }
+} },
+{ id: "school", search: "EDU_SEARCH", K: {
+    university: ["Universities", "🎓", "#60a5fa", "Schools"], college: ["Colleges", "🏛️", "#a78bfa", "Schools"], school: ["Famous schools", "🏫", "#facc15", "Schools"],
+    educator: ["Famous people who were teachers", "🍎", "#ef4444", "People"]
+  }, G: ["Schools", "People"], GI: { Schools: "🏫", People: "🍎" }, GN: { Schools: "Universities, colleges and famous schools", People: "Famous people who worked as teachers" }, NUM: {}, T: {
+  university: { n: "Universities", count: 1291, min: 15, person: 0, f: ["City", "Founded by", "Motto", "Member of"] },
+  college: { n: "Colleges", count: 190, min: 6, person: 0, f: ["City", "Part of", "Founded by"] },
+  school: { n: "Famous schools", count: 531, min: 6, person: 0, f: ["City", "Founded by", "Religion"] },
+  educator: { n: "Famous people who were teachers", count: 860, min: 20, person: 1, f: ["Known for", "Field", "Awards"] }
 } },
 ];
