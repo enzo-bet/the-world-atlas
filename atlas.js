@@ -1,4 +1,4 @@
-/* All 36 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 37 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -35,7 +35,8 @@ window.ATLAS_META = {
     lang: ["https://world-language-atlas.vercel.app/", "🗣️", "World Language Atlas", "Languages, alphabets and the history of writing"],
     alcohol: ["https://world-drinks-atlas.vercel.app/", "🍷", "World Drinks Atlas", "Beer, wine, spirits and cocktails (18+)"],
     atom: ["https://world-atom-atlas.vercel.app/", "⚛️", "World Atom Atlas", "Chemistry, physics and every element"],
-    plumb: ["https://world-plumbing-atlas.vercel.app/", "🚿", "World Plumbing Atlas", "Fixtures, pipes, valves and how-to guides"]
+    plumb: ["https://world-plumbing-atlas.vercel.app/", "🚿", "World Plumbing Atlas", "Fixtures, pipes, valves and how-to guides"],
+    woodwork: ["https://world-woodworking-atlas.vercel.app/", "🪚", "World Woodworking Atlas", "Tools, woods, joints and how-to guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -837,5 +838,18 @@ window.ATLASES = [
   valve: { n: "Valves", count: 74, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
   pipe: { n: "Pipes and fittings", count: 85, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
   pump: { n: "Pumps", count: 106, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
+} },
+{ id: "woodwork", search: "EDU_SEARCH", K: {
+    tool: ["Woodworking tools", "🔨", "#d97706", "Tools"],
+    saw: ["Saws", "🪚", "#f43f5e", "Tools"],
+    wood: ["Woods and timber", "🪵", "#84cc16", "Materials"],
+    joint: ["Woodworking joints", "🧩", "#38bdf8", "Techniques"],
+    craft: ["Woodworking crafts and techniques", "🎨", "#c084fc", "Techniques"]
+  }, G: ["Tools", "Materials", "Techniques"], GI: { Tools: "🔨", Materials: "🪵", Techniques: "🧩" }, GN: { Tools: "Woodworking tools, saws", Materials: "Woods and timber", Techniques: "Woodworking joints, woodworking crafts and techniques" }, NUM: {}, T: {
+  tool: { n: "Woodworking tools", count: 87, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  saw: { n: "Saws", count: 57, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  wood: { n: "Woods and timber", count: 91, min: 3, person: 0, f: ["From the tree", "Used for"] },
+  joint: { n: "Woodworking joints", count: 23, min: 1, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  craft: { n: "Woodworking crafts and techniques", count: 29, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
 } },
 ];
