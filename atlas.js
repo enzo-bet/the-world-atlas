@@ -1,4 +1,4 @@
-/* All 29 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 30 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -28,7 +28,8 @@ window.ATLAS_META = {
     vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"],
     comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"],
     film: ["https://world-movie-atlas.vercel.app/", "🎬", "World Movie Atlas", "Movies, animation, actors and directors"],
-    tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"]
+    tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"],
+    book: ["https://world-book-atlas.vercel.app/", "📚", "World Book Atlas", "Novels, poems, plays and the writers behind them"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -723,5 +724,24 @@ window.ATLASES = [
   award: { n: "TV awards", count: 90, min: 3, person: 0, f: ["Presented by"] },
   actor: { n: "TV actors", count: 2633, min: 35, person: 1, f: ["Awards", "Spouse"] },
   presenter: { n: "TV presenters and hosts", count: 966, min: 20, person: 1, f: ["Known for", "Employer", "Awards"] }
+} },
+{ id: "book", search: "EDU_SEARCH", K: {
+    novel: ["Novels and famous books", "📕", "#e8b04a", "Books"], series: ["Book series", "📚", "#c2410c", "Books"], poem: ["Poems and epics", "🪶", "#c084fc", "Books"], play: ["Plays", "🎭", "#ff6f91", "Books"], story: ["Short stories and novellas", "📄", "#5ab4ff", "Books"], character: ["Book characters", "🧙", "#6fbf73", "Books"], genre: ["Literary genres", "🗂️", "#9fb2c9", "Books"],
+    award: ["Literary prizes", "🏆", "#f2c38b", "Industry"], publisher: ["Publishers", "🏢", "#2fd475", "Industry"],
+    novelist: ["Novelists", "✍️", "#ffb86b", "Writers"], poet: ["Poets", "🖋️", "#8b8bff", "Writers"], playwright: ["Playwrights", "🎭", "#ff8a5c", "Writers"], kids: ["Children's authors", "🧸", "#7ee0a8", "Writers"]
+  }, G: ["Books", "Industry", "Writers"], GI: { Books: "📕", Industry: "🏆", Writers: "✍️" }, GN: { Books: "Novels, series, poems, plays, stories, characters and genres", Industry: "Literary prizes and publishers", Writers: "Novelists, poets, playwrights and children's authors" }, NUM: {}, T: {
+  novel: { n: "Novels and famous books", count: 4463, min: 12, person: 0, f: ["Author", "Publisher", "Series", "Language", "Awards"] },
+  series: { n: "Book series", count: 247, min: 6, person: 0, f: ["Author", "Publisher"] },
+  poem: { n: "Poems and epics", count: 839, min: 6, person: 0, f: ["Author", "Language"] },
+  play: { n: "Plays", count: 924, min: 6, person: 0, f: ["Author", "Language"] },
+  story: { n: "Short stories and novellas", count: 1592, min: 5, person: 0, f: ["Author", "Language"] },
+  character: { n: "Book characters", count: 1396, min: 6, person: 0, f: ["Appears in", "Created by"] },
+  genre: { n: "Literary genres", count: 497, min: 6, person: 0, f: [] },
+  award: { n: "Literary prizes", count: 552, min: 5, person: 0, f: ["Presented by"] },
+  publisher: { n: "Publishers", count: 368, min: 8, person: 0, f: ["Founded by", "Headquarters", "Owner"] },
+  novelist: { n: "Novelists", count: 1437, min: 30, person: 1, f: ["Notable works", "Awards", "Movement"] },
+  poet: { n: "Poets", count: 2211, min: 30, person: 1, f: ["Notable works", "Awards", "Movement"] },
+  playwright: { n: "Playwrights", count: 1207, min: 25, person: 1, f: ["Notable works", "Awards"] },
+  kids: { n: "Children's authors", count: 961, min: 15, person: 1, f: ["Notable works", "Awards"] }
 } },
 ];
