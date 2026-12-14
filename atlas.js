@@ -1,4 +1,4 @@
-/* All 35 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 36 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -34,7 +34,8 @@ window.ATLAS_META = {
     school: ["https://world-school-atlas.vercel.app/", "🎓", "World School Atlas", "Universities, colleges and famous schools"],
     lang: ["https://world-language-atlas.vercel.app/", "🗣️", "World Language Atlas", "Languages, alphabets and the history of writing"],
     alcohol: ["https://world-drinks-atlas.vercel.app/", "🍷", "World Drinks Atlas", "Beer, wine, spirits and cocktails (18+)"],
-    atom: ["https://world-atom-atlas.vercel.app/", "⚛️", "World Atom Atlas", "Chemistry, physics and every element"]
+    atom: ["https://world-atom-atlas.vercel.app/", "⚛️", "World Atom Atlas", "Chemistry, physics and every element"],
+    plumb: ["https://world-plumbing-atlas.vercel.app/", "🚿", "World Plumbing Atlas", "Fixtures, pipes, valves and how-to guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -826,5 +827,15 @@ window.ATLASES = [
   experiment: { n: "Famous experiments", count: 150, min: 6, person: 0, f: ["Performed by", "Field"] },
   chemist: { n: "Chemists", count: 543, min: 30, person: 1, f: ["Known for", "Awards", "Field"] },
   physicist: { n: "Physicists", count: 678, min: 40, person: 1, f: ["Known for", "Awards", "Field"] }
+} },
+{ id: "plumb", search: "EDU_SEARCH", K: {
+    fixture: ["Sinks, taps, showers and baths", "🚿", "#38bdf8", "Fixtures"], toilet: ["Toilets and sanitation", "🚽", "#a3e635", "Fixtures"],
+    pipe: ["Pipes and fittings", "🔩", "#f97316", "Parts"], valve: ["Valves", "🚰", "#facc15", "Parts"], pump: ["Pumps", "⛽", "#c084fc", "Parts"]
+  }, G: ["Fixtures", "Parts"], GI: { Fixtures: "🚿", Parts: "🔩" }, GN: { Fixtures: "Sinks, taps, showers, baths and toilets", Parts: "Pipes, fittings, valves and pumps" }, NUM: {}, T: {
+  fixture: { n: "Sinks, taps, showers and baths", count: 30, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  toilet: { n: "Toilets and sanitation", count: 54, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  valve: { n: "Valves", count: 74, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  pipe: { n: "Pipes and fittings", count: 85, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  pump: { n: "Pumps", count: 106, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
 } },
 ];
