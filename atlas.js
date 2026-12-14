@@ -1,4 +1,4 @@
-/* All 27 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 28 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -26,7 +26,8 @@ window.ATLAS_META = {
     pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"],
     mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"],
     vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"],
-    comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"]
+    comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"],
+    film: ["https://world-movie-atlas.vercel.app/", "🎬", "World Movie Atlas", "Movies, animation, actors and directors"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -687,5 +688,24 @@ window.ATLASES = [
   award: { n: "Comics awards", count: 38, min: 3, person: 0, f: ["Presented by"] },
   artist: { n: "Comic artists and cartoonists", count: 637, min: 12, person: 1, f: ["Known for", "Awards", "Employer"] },
   writer: { n: "Comic writers", count: 603, min: 8, person: 1, f: ["Known for", "Awards", "Employer"] }
+} },
+{ id: "film", search: "EDU_SEARCH", K: {
+    film: ["Movies", "🎬", "#f5c518", "Movies"], animated: ["Animated movies", "🧸", "#ff8a3d", "Movies"], series: ["Film series and franchises", "🎞️", "#e50914", "Movies"], character: ["Movie characters", "🦹", "#3fa9ff", "Movies"], genre: ["Film genres", "🗂️", "#9fb2c9", "Movies"],
+    studio: ["Film studios", "🏢", "#2fd475", "Industry"], festival: ["Film festivals", "🎪", "#c084fc", "Industry"], award: ["Film awards", "🏆", "#f2c38b", "Industry"],
+    actor: ["Movie actors", "⭐", "#ff6fae", "People"], director: ["Film directors", "🎥", "#ffb86b", "People"], writer: ["Screenwriters", "✍️", "#7ee0a8", "People"], composer: ["Film composers", "🎼", "#8b8bff", "People"], crew: ["Producers and cinematographers", "📽️", "#5ab4ff", "People"]
+  }, G: ["Movies", "Industry", "People"], GI: { Movies: "🎬", Industry: "🏢", People: "⭐" }, GN: { Movies: "Movies, animation, franchises, characters and genres", Industry: "Studios, festivals and awards", People: "Actors, directors, writers, composers and crew" }, NUM: {}, T: {
+  film: { n: "Movies", count: 12798, min: 16, person: 0, f: ["Director", "Starring", "Screenwriter", "Music by", "Studio", "Series", "Awards"] },
+  animated: { n: "Animated movies", count: 1332, min: 6, person: 0, f: ["Director", "Voices", "Studio", "Series", "Awards"] },
+  series: { n: "Film series and franchises", count: 237, min: 5, person: 0, f: ["Director", "Studio"] },
+  character: { n: "Movie characters", count: 1462, min: 6, person: 0, f: ["Appears in", "Played by", "Created by"] },
+  genre: { n: "Film genres", count: 214, min: 6, person: 0, f: [] },
+  studio: { n: "Film studios", count: 365, min: 8, person: 0, f: ["Founded by", "Headquarters", "Owner"] },
+  festival: { n: "Film festivals", count: 373, min: 5, person: 0, f: ["Location"] },
+  award: { n: "Film awards", count: 89, min: 5, person: 0, f: ["Presented by"] },
+  actor: { n: "Movie actors", count: 1911, min: 45, person: 1, f: ["Awards", "Spouse"] },
+  director: { n: "Film directors", count: 5438, min: 18, person: 1, f: ["Known for", "Awards"] },
+  writer: { n: "Screenwriters", count: 3789, min: 25, person: 1, f: ["Known for", "Awards"] },
+  composer: { n: "Film composers", count: 991, min: 10, person: 1, f: ["Known for", "Awards"] },
+  crew: { n: "Producers and cinematographers", count: 3595, min: 20, person: 1, f: ["Known for", "Awards"] }
 } },
 ];
