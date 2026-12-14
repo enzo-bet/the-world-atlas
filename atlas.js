@@ -1,4 +1,4 @@
-/* All 32 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 33 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -31,7 +31,8 @@ window.ATLAS_META = {
     tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"],
     book: ["https://world-book-atlas.vercel.app/", "📚", "World Book Atlas", "Novels, poems, plays and the writers behind them"],
     anime: ["https://world-anime-atlas.vercel.app/", "🌸", "World Anime and Manga Atlas", "Anime, manga, characters and voice actors"],
-    school: ["https://world-school-atlas.vercel.app/", "🎓", "World School Atlas", "Universities, colleges and famous schools"]
+    school: ["https://world-school-atlas.vercel.app/", "🎓", "World School Atlas", "Universities, colleges and famous schools"],
+    lang: ["https://world-language-atlas.vercel.app/", "🗣️", "World Language Atlas", "Languages, alphabets and the history of writing"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -768,5 +769,22 @@ window.ATLASES = [
   college: { n: "Colleges", count: 190, min: 6, person: 0, f: ["City", "Part of", "Founded by"] },
   school: { n: "Famous schools", count: 531, min: 6, person: 0, f: ["City", "Founded by", "Religion"] },
   educator: { n: "Famous people who were teachers", count: 860, min: 20, person: 1, f: ["Known for", "Field", "Awards"] }
+} },
+{ id: "lang", search: "EDU_SEARCH", K: {
+    language: ["Languages", "🗣️", "#2dd4bf", "Languages"], family: ["Language families", "🌳", "#6fbf73", "Languages"], dialect: ["Dialects", "💬", "#5ab4ff", "Languages"], sign: ["Sign languages", "🤟", "#f472b6", "Languages"], conlang: ["Constructed languages", "🛠️", "#c084fc", "Languages"],
+    script: ["Writing systems and alphabets", "✍️", "#f59e0b", "Writing"], letter: ["Letters and characters", "🔤", "#ffb86b", "Writing"], text: ["Famous manuscripts and inscriptions", "📜", "#e8b04a", "Writing"], dictionary: ["Dictionaries", "📖", "#9fb2c9", "Writing"],
+    linguist: ["Linguists", "🎓", "#7ee0a8", "People"], calligrapher: ["Calligraphers and type designers", "🖋️", "#ff8a5c", "People"]
+  }, G: ["Languages", "Writing", "People"], GI: { Languages: "🗣️", Writing: "✍️", People: "🎓" }, GN: { Languages: "Languages, families, dialects, sign languages and invented languages", Writing: "Alphabets, letters, manuscripts and dictionaries", People: "Linguists, calligraphers and type designers" }, NUM: {}, T: {
+  language: { n: "Languages", count: 2033, min: 12, person: 0, f: ["Writing system", "Family", "Official in"] },
+  family: { n: "Language families", count: 978, min: 5, person: 0, f: [] },
+  dialect: { n: "Dialects", count: 503, min: 8, person: 0, f: ["Dialect of"] },
+  sign: { n: "Sign languages", count: 178, min: 4, person: 0, f: [] },
+  conlang: { n: "Constructed languages", count: 120, min: 4, person: 0, f: ["Created by", "Writing system"] },
+  script: { n: "Writing systems and alphabets", count: 904, min: 6, person: 0, f: ["Used for", "Direction", "Created by"] },
+  letter: { n: "Letters and characters", count: 388, min: 15, person: 0, f: ["Script"] },
+  text: { n: "Famous manuscripts and inscriptions", count: 516, min: 8, person: 0, f: ["Language", "Script", "Kept at"] },
+  dictionary: { n: "Dictionaries", count: 43, min: 5, person: 0, f: ["Language", "Author"] },
+  linguist: { n: "Linguists", count: 591, min: 20, person: 1, f: ["Known for", "Field", "Awards"] },
+  calligrapher: { n: "Calligraphers and type designers", count: 724, min: 6, person: 1, f: ["Known for"] }
 } },
 ];
