@@ -17,7 +17,7 @@
 
   // ---------- what every atlas holds ----------
   const COL = { animal: "#ff9a3c", plant: "#6fe08f", geo: "#5ec8e0", weather: "#60a5fa", history: "#d9a441", politics: "#4f7dff", myth: "#b28bff", media: "#ff6f91", music: "#fb923c", food: "#ff6b3d", fashion: "#e85d9a", sports: "#2fd475",
-    health: "#2ec4b6", card: "#ff4d63", games: "#22d3a8", cars: "#5ab4ff", arch: "#e6d3a3", money: "#ffd166", storage: "#38bdf8", tech: "#3ee0d0", brands: "#facc15", trades: "#c08457", pokemon: "#f97316", know: "#7c8cff" };
+    health: "#2ec4b6", card: "#ff4d63", games: "#22d3a8", cars: "#5ab4ff", arch: "#e6d3a3", money: "#ffd166", storage: "#38bdf8", tech: "#3ee0d0", brands: "#facc15", trades: "#c08457", pokemon: "#f97316", mtg: "#f59e0b", know: "#7c8cff" };
   const META = window.ATLAS_META, AT = {}, ORDER = [];
   (window.ATLASES || []).forEach(a => {
     const m = META[a.id]; a.url = m[0]; a.icon = m[1]; a.name = m[2]; a.desc = m[3]; a.short = m[2].replace(/^World | Atlas$/g, ""); a.col = COL[a.id] || "#7cc4ff";
@@ -93,7 +93,7 @@
 
   // ---------- header with the atlas tabs, footer ----------
   document.body.insertAdjacentHTML("afterbegin", `<header class="site"><div class="hrow"><a class="logo" href="#/"><span class="lg">🌐</span> THE WORLD <b>ATLAS</b></a>
-    <div class="hsearch top"><input type="search" id="q" placeholder="Search all 24 atlases…" aria-label="Search all 24 atlases" autocomplete="off"><div class="hres" id="qres" hidden></div></div>
+    <div class="hsearch top"><input type="search" id="q" placeholder="Search all 25 atlases…" aria-label="Search all 25 atlases" autocomplete="off"><div class="hres" id="qres" hidden></div></div>
     <nav class="hnav"><a href="#/about">About</a><button type="button" id="rnd" title="Open a random entry">🎲 Surprise me</button></nav></div>
     <nav class="atabs" id="atabs" aria-label="The atlases"><a data-t="home" href="#/" style="--c:#7cc4ff">🏠 Home</a><a data-t="globe" href="#/globe" style="--c:#56c7ff">🌍 Globe</a><a data-t="wiki" href="#/w" style="--c:#e9ecf8">📖 Wikipedia</a><span class="tsep"></span>${ORDER.map(id => `<a data-t="${id}" href="#/a/${id}" style="--c:${AT[id].col}">${AT[id].icon} ${esc(AT[id].short)}</a>`).join("")}</nav></header>`);
   document.body.insertAdjacentHTML("beforeend", `<footer class="site"><p><b>The World Atlas</b> puts all 24 World Atlases in one place: ${num(TOTAL)} entries in ${LISTS} lists.</p>
@@ -152,7 +152,7 @@
   const day = Math.floor(Date.now() / 864e5);
   function home(tab) {
     document.title = tab === "globe" ? "Globe · The World Atlas" : "The World Atlas · All 24 World Atlases in one";
-    main.innerHTML = `<section class="hero${tab === "globe" ? " slim" : ""}"><p class="kicker">Free · ${num(TOTAL)} entries · ${LISTS} lists · 24 atlases</p>
+    main.innerHTML = `<section class="hero${tab === "globe" ? " slim" : ""}"><p class="kicker">Free · ${num(TOTAL)} entries · ${LISTS} lists · 25 atlases</p>
       <h1>The whole world <span class="grad">in one atlas</span></h1>
       ${tab === "globe" ? "" : `<p class="lead">Every World Atlas fused into one. Search everything at once, open any entry with its Wikipedia article and facts box, spin the globe to see what comes from where, and jump between related entries from every atlas.</p>`}
       <div class="hsearch big"><input type="search" id="hq" placeholder="Search everything: Leonardo da Vinci, Taylor Swift, Hurricane Katrina, pizza…" aria-label="Search everything" autocomplete="off"><div class="hres" id="hres" hidden></div></div>
@@ -166,7 +166,7 @@
     $("#hbody").innerHTML = (RV.length ? `<section class="picks"><div class="shead"><h2>🕘 Recently viewed</h2><button type="button" class="linkbtn" id="rvclear">Clear</button></div>${strip(RV.filter(r => AT[r[0]] && AT[r[0]].K[r[1]]).map(r => { const a = AT[r[0]];
       return `<a class="card" href="#/e/${r[0]}/${r[1]}/${r[2]}" style="--c:${a.col}"><div class="pic" style="--h:${hue(r[3])}"><span>${a.K[r[1]][1]}</span><b>${esc(r[3])}</b>${r[4] ? `<img src="${commons(r[4])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<i class="abadge">${a.icon} ${esc(a.short)}</i></div><div class="cb"><h3>${esc(r[3])}</h3><p>${esc(kindName(a, r[1]))}</p></div></a>`; }).join(""))}</section>` : "") +
       `<section class="picks"><div class="shead"><h2>✨ Today's picks</h2><p class="muted">A different handful from across the atlases every day.</p></div><div id="picks">${skel(8)}</div></section>
-      <section><div class="shead"><h2>🗂️ All 24 atlases</h2><p class="muted">Pick one, or use the tabs at the top.</p></div>
+      <section><div class="shead"><h2>🗂️ All 25 atlases</h2><p class="muted">Pick one, or use the tabs at the top.</p></div>
       <div class="atlases">${ORDER.map(id => { const a = AT[id]; return `<a class="atile" href="#/a/${id}" style="--c:${a.col}" data-id="${id}"><div class="mos"><i></i><i></i><i></i><i></i></div><div class="atxt"><span class="ai">${a.icon}</span><b>${esc(a.short)}</b><small>${esc(a.desc)}</small><em>${num(a.count)} entries · ${a.kinds.length} lists</em></div></a>`; }).join("")}</div></section>`;
     // today's picks: one well-known entry from each of 10 atlases, changing daily
     const ids = ORDER.map((id, i) => ORDER[(i + day) % ORDER.length]).slice(0, 10);
@@ -262,7 +262,7 @@
       const el = $("#gside"); if (!el) return;
       if (!key) {
         const T = keys.slice(0, 30), mx = WA[T[0]][0];
-        el.innerHTML = `<h2>Where the entries come from</h2><p class="muted">Each country's colour shows how many entries in all 24 atlases name it as their country or place. Drag the globe, scroll to zoom, click a country.</p>
+        el.innerHTML = `<h2>Where the entries come from</h2><p class="muted">Each country's colour shows how many entries in all 25 atlases name it as their country or place. Drag the globe, scroll to zoom, click a country.</p>
           <div class="hsearch"><input type="search" id="gq" list="gql" placeholder="Find a country or place…" aria-label="Find a country or place"><datalist id="gql">${keys.map(k => `<option value="${esc(k)}">`).join("")}</datalist></div>
           <h3>Most entries</h3><ol class="grank">${T.map(k => `<li><button type="button" data-k="${esc(k)}"><span>${esc(k)}</span><i style="width:${Math.max(3, WA[k][0] / mx * 100)}%"></i><b>${num(WA[k][0])}</b></button></li>`).join("")}</ol>`;
         const q = $("#gq"); q.addEventListener("change", () => { if (WA[q.value]) choose(q.value); });
@@ -308,8 +308,8 @@
 
   // ---------- one list, with search, grouping and sorting ----------
   let LS = null;
-  const noWd = (id, k) => id === "pokemon" && k !== "species";
-  function fields(a, k) { const t = a.T[k] || {}; const F = (t.f || []).map((f, i) => [f, 10 + i]); if (!(t.f || []).includes("Field")) F.push([a.id === "pokemon" ? (["trainer", "energy"].includes(k) ? "Card type" : k === "set" || k === "species" ? "" : k === "artist" ? "Role" : "Series") : t.person ? "Known for" : "Type", 9]); F.push([t.person ? "Country" : "Place", 8], [t.person ? "Birth century" : "Century", -1]); return F; }
+  const noWd = (id, k) => (id === "pokemon" && k !== "species") || id === "mtg";
+  function fields(a, k) { const t = a.T[k] || {}; const F = (t.f || []).map((f, i) => [f, 10 + i]); if (!(t.f || []).includes("Field")) F.push([a.id === "mtg" ? (k === "commander" ? "Colors" : k === "set" || k === "artist" ? "" : "Main type") : a.id === "pokemon" ? (["trainer", "energy"].includes(k) ? "Card type" : k === "set" || k === "species" ? "" : k === "artist" ? "Role" : "Series") : t.person ? "Known for" : "Type", 9]); F.push([t.person ? "Country" : "Place", 8], [t.person ? "Birth century" : "Century", -1]); return F; }
   const val = (x, i) => i === -1 ? (x[2] ? String(Math.floor(x[2] / 100) * 100) + "s" : "") : clean(x[i]);
   async function list(id, k, by, v) {
     const a = AT[id]; if (!a || !a.K[k]) return atlas(id);
@@ -351,7 +351,7 @@
   }
   async function results(q) {
     document.title = "“" + q + "” · The World Atlas";
-    main.innerHTML = `<p class="crumbs"><a href="#/">The World Atlas</a> ›</p><h1 class="lh">Results for “${esc(q)}”</h1><p class="muted" id="sc">Searching all 24 atlases…</p><div class="hits" id="sh"></div>`;
+    main.innerHTML = `<p class="crumbs"><a href="#/">The World Atlas</a> ›</p><h1 class="lh">Results for “${esc(q)}”</h1><p class="muted" id="sc">Searching all 25 atlases…</p><div class="hits" id="sh"></div>`;
     $("#q").value = q; await index((d, n) => { const c = $("#sc"); if (c) c.textContent = `Searching… ${d} of ${n} atlases`; });
     const R = find(q, 300), by = {}; R.forEach(r => (by[r[1]] = by[r[1]] || []).push(r));
     if (!$("#sh")) return;
@@ -481,7 +481,7 @@
     const rowsHtml = F.filter(f => f[1] >= 0 && f[0]).map(([f, i]) => chips(i === 8 ? (t.person ? "Country" : "Place") : f, x[i], f)).join("") +
       (x[2] ? `<div class="drow"><span>${t.person ? "Born" : "Year"}</span><div><a class="chip" href="#/l/${id}/${k}/${encodeURIComponent(F[F.length - 1][0])}/${Math.floor(x[2] / 100) * 100}s">${yearTxt(x[2])}</a></div></div>` : "") +
       (a.NUM[k] && x[7] ? `<div class="drow"><span>${esc(a.NUM[k][0])}</span><div><b>${fmt(x[7])}${esc(a.NUM[k][1])}</b></div></div>` : "") +
-      (id !== "pokemon" || k === "species" ? `<div class="drow"><span>Fame</span><div>Wikipedia articles in <b>${x[5]}</b> languages</div></div>` : (x[6] ? `<div class="drow"><span>${k === "set" ? "Set code" : "Card code"}</span><div><code>${esc(x[6])}</code></div></div>` : "") + (x[5] && k !== "set" && k !== "artist" ? `<div class="drow"><span>Fame</span><div>${["trainer", "energy"].includes(k) ? `Printed <b>${x[5]}</b> times` : `This Pokémon has had <b>${x[5]}</b> English cards`}</div></div>` : ""));
+      (id === "mtg" ? (x[6] ? `<div class="drow"><span>${k === "set" ? "Set code" : "Set and number"}</span><div><code>${esc(x[6])}</code></div></div>` : "") + (x[5] > 0 && k !== "artist" ? `<div class="drow"><span>${k === "set" ? "Cards" : "Popularity"}</span><div>${k === "set" ? `<b>${x[5]}</b> cards` : `<b>#${60000 - x[5]}</b> most played in Commander (EDHREC)`}</div></div>` : "") : id !== "pokemon" || k === "species" ? `<div class="drow"><span>Fame</span><div>Wikipedia articles in <b>${x[5]}</b> languages</div></div>` : (x[6] ? `<div class="drow"><span>${k === "set" ? "Set code" : "Card code"}</span><div><code>${esc(x[6])}</code></div></div>` : "") + (x[5] && k !== "set" && k !== "artist" ? `<div class="drow"><span>Fame</span><div>${["trainer", "energy"].includes(k) ? `Printed <b>${x[5]}</b> times` : `This Pokémon has had <b>${x[5]}</b> English cards`}</div></div>` : ""));
     const wiki = x[4] ? "https://en.wikipedia.org/wiki/" + wt(x[4]) : "";
     const site = /^https?:\/\//.test(x[6] || "") ? x[6] : "";
     const pic = x[3] && k !== "element";
@@ -495,7 +495,7 @@
         <div id="erel"></div></div>
         ${pic ? `<a class="epic${/^https?:/.test(x[3]) ? " ecard" : ""}" href="${/^https?:/.test(x[3]) ? esc(x[3]) : "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener" title="${/^https?:/.test(x[3]) ? "Card image © Nintendo / Creatures / GAME FREAK / The Pokémon Company, shown for identification" : "Picture: " + esc(x[3].replace(/^~/, "")) + " (Wikimedia Commons, free licence)"}"><img src="${commons(x[3], 640)}" alt="${esc(name)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}</div></header>
       <div id="ewiki"><p class="muted pad">${wiki ? "Loading the Wikipedia article…" : ""}</p></div>
-      <p class="muted small">${noWd(id, k) ? `Card facts from the open <a href="https://github.com/PokemonTCG/pokemon-tcg-data" target="_blank" rel="noopener">Pokémon TCG Data</a> project${wiki ? "; the article above is about the Pokémon on the card" : ""}. Card images © Nintendo / Creatures / GAME FREAK / The Pokémon Company, shown for identification. Unofficial fan guide, not affiliated with Nintendo, The Pokémon Company, Creatures or Game Freak.` : `Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the sources for anything important.`}</p>`;
+      <p class="muted small">${id === "mtg" ? `Card facts and pictures from <a href="https://scryfall.com/" target="_blank" rel="noopener">Scryfall</a>; popularity from EDHREC. Card images &copy; Wizards of the Coast, shown for identification. Unofficial Fan Content permitted under the Fan Content Policy; not approved or endorsed by Wizards.` : noWd(id, k) ? `Card facts from the open <a href="https://github.com/PokemonTCG/pokemon-tcg-data" target="_blank" rel="noopener">Pokémon TCG Data</a> project${wiki ? "; the article above is about the Pokémon on the card" : ""}. Card images © Nintendo / Creatures / GAME FREAK / The Pokémon Company, shown for identification. Unofficial fan guide, not affiliated with Nintendo, The Pokémon Company, Creatures or Game Freak.` : `Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the sources for anything important.`}</p>`;
     $("#ecopy").onclick = e => { e.preventDefault(); const b = e.currentTarget; (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => { b.textContent = "✅ Link copied"; }, () => { b.textContent = location.href; }); };
     // more from the same list, best known around this one
     rows(id, k).then(L => { if (shown !== my) return; const i = L.indexOf(x), M = L.slice(Math.max(0, i - 4), i).concat(L.slice(i + 1, i + 13)).slice(0, 14); if (M.length < 3) return;
@@ -517,7 +517,7 @@
     const s = d && d[String(x[1])], full = s && (d._f || []).indexOf(String(x[1])) >= 0;
     const ft = full ? await text(a.url + "wiki/full/" + x[1] + ".txt") : ""; if (!still()) return;
     $("#eabout").innerHTML = s ? `<div class="wtext">${paras(s)}</div>${ft ? articleHtml(ft) : ""}<p class="wsrc">From the Wikipedia article <a href="${wiki}" target="_blank" rel="noopener">${esc(x[4])}</a>, by its many authors, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="${wiki}" target="_blank" rel="noopener">Read it on Wikipedia →</a></p>`
-      : noWd(id, k) ? `<p class="muted">See this card in the <a href="https://www.pokemon.com/us/pokemon-tcg/pokemon-cards?cardName=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">official card database</a> or on <a href="https://bulbapedia.bulbagarden.net/wiki/Special:Search?search=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">Bulbapedia</a>.</p>` : `<p class="muted">There is no English Wikipedia article for this entry yet.</p>`;
+      : id === "mtg" ? `<p class="muted">See ${k === "set" ? "this set" : k === "artist" ? "this artist's cards" : "this card"} on <a href="https://scryfall.com/search?q=${encodeURIComponent(k === "artist" ? `a:"${x[0]}"` : k === "set" ? `e:${x[6] || ""}` : `!"${x[0]}"`)}" target="_blank" rel="noopener">Scryfall</a> or the <a href="https://mtg.wiki/index.php?search=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">MTG Wiki</a>.</p>` : noWd(id, k) ? `<p class="muted">See this card in the <a href="https://www.pokemon.com/us/pokemon-tcg/pokemon-cards?cardName=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">official card database</a> or on <a href="https://bulbapedia.bulbagarden.net/wiki/Special:Search?search=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">Bulbapedia</a>.</p>` : `<p class="muted">There is no English Wikipedia article for this entry yet.</p>`;
   }
 
   // ---------- addresses ----------

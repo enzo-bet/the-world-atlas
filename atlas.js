@@ -1,4 +1,4 @@
-/* All 24 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 25 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -23,7 +23,8 @@ window.ATLAS_META = {
     music: ["https://world-music-atlas-psi.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
     brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"],
     trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"],
-    pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"]
+    pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"],
+    mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -631,5 +632,23 @@ window.ATLASES = [
   set: { n: "Sets and expansions", count: 177, min: 0, person: 0, f: ["Series", "Online code", "Released"] },
   species: { n: "The Pokémon", count: 1025, min: 0, person: 0, f: ["Type", "Pokédex number", "Drawn by"] },
   artist: { n: "Card artists", count: 408, min: 0, person: 0, f: ["Series", "Pokémon drawn", "Card types"] }
+} },
+{ id: "mtg", search: "EDU_SEARCH", K: {
+    white: ["White cards", "☀️", "#f5f0c8", "Colors"], blue: ["Blue cards", "💧", "#3b82f6", "Colors"], black: ["Black cards", "💀", "#a1a1aa", "Colors"], red: ["Red cards", "🔥", "#ef4444", "Colors"], green: ["Green cards", "🌳", "#22c55e", "Colors"],
+    multi: ["Multicolored cards", "🌈", "#eab308", "More cards"], colorless: ["Colorless cards and artifacts", "⚙️", "#94a3b8", "More cards"], land: ["Lands", "⛰️", "#b45309", "More cards"],
+    commander: ["Commanders", "👑", "#f97316", "Collection"], set: ["Sets and products", "📦", "#f43f5e", "Collection"], artist: ["Card artists", "🎨", "#a78bfa", "Collection"]
+
+  }, G: ["Colors", "More cards", "Collection"], GI: { Colors: "🎴", "More cards": "🌈", Collection: "📦" }, GN: { Colors: "Cards of the five colors", "More cards": "Multicolored, colorless and land cards", Collection: "Commanders, sets and card artists" }, NUM: { set: ["Cards", " cards"], artist: ["Artworks", " artworks"], commander: ["Mana value", " mana"] }, T: {
+  white: { n: "White cards", count: 5076, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  blue: { n: "Blue cards", count: 4897, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  black: { n: "Black cards", count: 4944, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  red: { n: "Red cards", count: 4984, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  green: { n: "Green cards", count: 4867, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  multi: { n: "Multicolored cards", count: 4539, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  colorless: { n: "Colorless cards and artifacts", count: 3009, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  land: { n: "Lands", count: 1192, min: 0, person: 0, f: ["Set", "Rarity", "Artist", "Card type", "Subtype", "Mana cost", "Keywords", "Legal in", "Color"] },
+  commander: { n: "Commanders", count: 3680, min: 0, person: 0, f: ["Color identity", "Set", "Rarity", "Artist", "Creature type", "Keywords"] },
+  set: { n: "Sets and products", count: 370, min: 0, person: 0, f: ["Set type", "Block", "Released"] },
+  artist: { n: "Card artists", count: 2463, min: 0, person: 0, f: ["Best-known cards", "Colors", "Sets"] }
 } },
 ];
