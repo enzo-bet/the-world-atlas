@@ -1,4 +1,4 @@
-/* All 26 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 27 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -25,7 +25,8 @@ window.ATLAS_META = {
     trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"],
     pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"],
     mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"],
-    vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"]
+    vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"],
+    comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -668,5 +669,23 @@ window.ATLASES = [
   award: { n: "Video game awards and events", count: 33, min: 3, person: 0, f: ["Presented by"] },
   designer: { n: "Game designers and developers", count: 221, min: 8, person: 1, f: ["Known for", "Employer", "Awards"] },
   player: { n: "Esports players and streamers", count: 187, min: 5, person: 1, f: ["Team", "Game"] }
+} },
+{ id: "comic", search: "EDU_SEARCH", K: {
+    series: ["Comic book series", "📚", "#ffcf2e", "Comics"], novel: ["Graphic novels", "📖", "#ff8a3d", "Comics"], strip: ["Comic strips", "🗞️", "#9fd3ff", "Comics"], web: ["Webcomics", "💻", "#7ee0a8", "Comics"], story: ["Storylines and crossovers", "💥", "#ff3b5c", "Comics"],
+    character: ["Comic book characters", "🦸", "#3fa9ff", "Characters"], team: ["Superhero teams and groups", "🛡️", "#c084fc", "Characters"], universe: ["Universes and worlds", "🌌", "#8b8bff", "Characters"],
+    award: ["Comics awards", "🏆", "#f2c38b", "Industry"],
+    artist: ["Comic artists and cartoonists", "✏️", "#ff6fae", "Creators"], writer: ["Comic writers", "🖋️", "#ffb86b", "Creators"]
+  }, G: ["Comics", "Characters", "Industry", "Creators"], GI: { Comics: "📚", Characters: "🦸", Industry: "🏆", Creators: "✏️" }, GN: { Comics: "Series, graphic novels, strips, webcomics and storylines", Characters: "Heroes, villains, teams and universes", Industry: "Comics awards", Creators: "Comic artists, cartoonists and writers" }, NUM: {}, T: {
+  series: { n: "Comic book series", count: 339, min: 6, person: 0, f: ["Publisher", "Created by", "Characters", "Genre"] },
+  novel: { n: "Graphic novels", count: 65, min: 4, person: 0, f: ["Author", "Illustrator", "Publisher", "Awards"] },
+  strip: { n: "Comic strips", count: 118, min: 5, person: 0, f: ["Created by", "Published in"] },
+  web: { n: "Webcomics", count: 103, min: 3, person: 0, f: ["Created by"] },
+  story: { n: "Famous storylines and crossovers", count: 81, min: 4, person: 0, f: ["Publisher", "Written by", "Characters"] },
+  character: { n: "Comic book characters", count: 986, min: 10, person: 0, f: ["Powers", "Publisher", "Created by", "First appearance", "Universe", "Team"] },
+  team: { n: "Superhero teams and groups", count: 28, min: 4, person: 0, f: ["Publisher", "Created by", "Members", "Universe"] },
+  universe: { n: "Comic universes and worlds", count: 56, min: 6, person: 0, f: ["Publisher", "Created by", "Part of"] },
+  award: { n: "Comics awards", count: 38, min: 3, person: 0, f: ["Presented by"] },
+  artist: { n: "Comic artists and cartoonists", count: 637, min: 12, person: 1, f: ["Known for", "Awards", "Employer"] },
+  writer: { n: "Comic writers", count: 603, min: 8, person: 1, f: ["Known for", "Awards", "Employer"] }
 } },
 ];
