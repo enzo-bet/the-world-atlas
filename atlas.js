@@ -660,7 +660,7 @@ window.ATLASES = [
   }, G: ["Games", "Hardware", "Industry", "People"], GI: { Games: "🎮", Hardware: "🕹️", Industry: "🏢", People: "🧠" }, GN: { Games: "Games, series, characters and genres", Hardware: "Consoles, handhelds and game engines", Industry: "Developers, publishers, awards and events", People: "Game designers, developers and esports players" }, NUM: {}, T: {
   game: { n: "Video games", count: 8823, min: 7, person: 0, f: ["Developer", "Publisher", "Platform", "Series", "Game engine", "Game mode", "Awards"] },
   series: { n: "Video game series and franchises", count: 780, min: 4, person: 0, f: ["Developer", "Publisher", "Platform"] },
-  character: { n: "Video game characters", count: 839, min: 5, person: 0, f: ["Appears in", "Created by", "Voiced by"] },
+  character: { n: "Video game characters", count: 569, min: 5, person: 0, f: ["Appears in", "Created by", "Voiced by"] },
   console: { n: "Consoles and handhelds", count: 317, min: 4, person: 0, f: ["Made by", "Follows", "Followed by"] },
   genre: { n: "Video game genres", count: 151, min: 4, person: 0, f: [] },
   studio: { n: "Developers and publishers", count: 924, min: 6, person: 0, f: ["Founded by", "Headquarters", "Owner"] },
