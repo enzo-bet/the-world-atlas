@@ -1,4 +1,4 @@
-/* All 33 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 34 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -32,7 +32,8 @@ window.ATLAS_META = {
     book: ["https://world-book-atlas.vercel.app/", "📚", "World Book Atlas", "Novels, poems, plays and the writers behind them"],
     anime: ["https://world-anime-atlas.vercel.app/", "🌸", "World Anime and Manga Atlas", "Anime, manga, characters and voice actors"],
     school: ["https://world-school-atlas.vercel.app/", "🎓", "World School Atlas", "Universities, colleges and famous schools"],
-    lang: ["https://world-language-atlas.vercel.app/", "🗣️", "World Language Atlas", "Languages, alphabets and the history of writing"]
+    lang: ["https://world-language-atlas.vercel.app/", "🗣️", "World Language Atlas", "Languages, alphabets and the history of writing"],
+    alcohol: ["https://world-drinks-atlas.vercel.app/", "🍷", "World Drinks Atlas", "Beer, wine, spirits and cocktails (18+)"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -786,5 +787,22 @@ window.ATLASES = [
   dictionary: { n: "Dictionaries", count: 43, min: 5, person: 0, f: ["Language", "Author"] },
   linguist: { n: "Linguists", count: 591, min: 20, person: 1, f: ["Known for", "Field", "Awards"] },
   calligrapher: { n: "Calligraphers and type designers", count: 724, min: 6, person: 1, f: ["Known for"] }
+} },
+{ id: "alcohol", search: "EDU_SEARCH", K: {
+    beer: ["Beers and beer brands", "🍺", "#f2a541", "Beer"], beerstyle: ["Beer styles", "🍻", "#e8b04a", "Beer"], brewery: ["Breweries", "🏭", "#c2410c", "Beer"],
+    wine: ["Wines", "🍷", "#b4233c", "Wine"], grape: ["Grape varieties", "🍇", "#8b5cf6", "Wine"], region: ["Wine regions", "🗺️", "#6fbf73", "Wine"], winery: ["Wineries and wine houses", "🏰", "#d4627a", "Wine"],
+    spirit: ["Spirits and liquor brands", "🥃", "#d97706", "Spirits"], liqueur: ["Liqueurs", "🍸", "#f472b6", "Spirits"], cocktail: ["Cocktails", "🍹", "#22d3ee", "Spirits"], distillery: ["Distilleries", "🏚️", "#a16207", "Spirits"]
+  }, G: ["Beer", "Wine", "Spirits"], GI: { Beer: "🍺", Wine: "🍷", Spirits: "🥃" }, GN: { Beer: "Beers, beer styles and breweries", Wine: "Wines, grapes, regions and wineries", Spirits: "Spirits, liqueurs, cocktails and distilleries" }, NUM: {}, T: {
+  beer: { n: "Beers and beer brands", count: 250, min: 3, person: 0, f: ["Brewery", "Owner", "Style"] },
+  beerstyle: { n: "Beer styles", count: 117, min: 5, person: 0, f: ["Type of"] },
+  wine: { n: "Wines", count: 364, min: 5, person: 0, f: ["Grapes", "Region"] },
+  grape: { n: "Grape varieties", count: 325, min: 5, person: 0, f: ["Parent", "Color"] },
+  spirit: { n: "Spirits and liquor brands", count: 213, min: 4, person: 0, f: ["Made by", "Owner", "Made from"] },
+  liqueur: { n: "Liqueurs", count: 114, min: 5, person: 0, f: ["Made by", "Made from"] },
+  cocktail: { n: "Cocktails", count: 305, min: 3, person: 0, f: ["Ingredients", "Inventor"] },
+  region: { n: "Wine regions", count: 84, min: 5, person: 0, f: ["Located in"] },
+  brewery: { n: "Breweries", count: 123, min: 8, person: 0, f: ["Founded by", "Owner", "Headquarters"] },
+  winery: { n: "Wineries and wine houses", count: 102, min: 5, person: 0, f: ["Founded by", "Owner", "Located in"] },
+  distillery: { n: "Distilleries", count: 50, min: 4, person: 0, f: ["Founded by", "Owner", "Located in"] }
 } },
 ];
