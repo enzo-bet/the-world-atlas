@@ -1,4 +1,4 @@
-/* All 25 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 26 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -24,7 +24,8 @@ window.ATLAS_META = {
     brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"],
     trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"],
     pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"],
-    mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"]
+    mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"],
+    vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -650,5 +651,22 @@ window.ATLASES = [
   commander: { n: "Commanders", count: 3680, min: 0, person: 0, f: ["Color identity", "Set", "Rarity", "Artist", "Creature type", "Keywords"] },
   set: { n: "Sets and products", count: 370, min: 0, person: 0, f: ["Set type", "Block", "Released"] },
   artist: { n: "Card artists", count: 2463, min: 0, person: 0, f: ["Best-known cards", "Colors", "Sets"] }
+} },
+{ id: "vg", search: "EDU_SEARCH", K: {
+    game: ["Video games", "🎮", "#22d3a8", "Games"], series: ["Series and franchises", "🕹️", "#8b5cf6", "Games"], character: ["Video game characters", "👾", "#ff4f8b", "Games"], genre: ["Video game genres", "🗂️", "#5ab4ff", "Games"],
+    console: ["Consoles and handhelds", "🕹️", "#ffd166", "Hardware"], engine: ["Game engines", "⚙️", "#9fb2c9", "Hardware"],
+    studio: ["Developers and publishers", "🏢", "#2fd475", "Industry"], award: ["Awards and events", "🏆", "#f2c38b", "Industry"],
+    designer: ["Game designers and developers", "🧠", "#ff8a5c", "People"], player: ["Esports players and streamers", "🎧", "#e879f9", "People"]
+  }, G: ["Games", "Hardware", "Industry", "People"], GI: { Games: "🎮", Hardware: "🕹️", Industry: "🏢", People: "🧠" }, GN: { Games: "Games, series, characters and genres", Hardware: "Consoles, handhelds and game engines", Industry: "Developers, publishers, awards and events", People: "Game designers, developers and esports players" }, NUM: {}, T: {
+  game: { n: "Video games", count: 8823, min: 7, person: 0, f: ["Developer", "Publisher", "Platform", "Series", "Game engine", "Game mode", "Awards"] },
+  series: { n: "Video game series and franchises", count: 780, min: 4, person: 0, f: ["Developer", "Publisher", "Platform"] },
+  character: { n: "Video game characters", count: 839, min: 5, person: 0, f: ["Appears in", "Created by", "Voiced by"] },
+  console: { n: "Consoles and handhelds", count: 317, min: 4, person: 0, f: ["Made by", "Follows", "Followed by"] },
+  genre: { n: "Video game genres", count: 151, min: 4, person: 0, f: [] },
+  studio: { n: "Developers and publishers", count: 924, min: 6, person: 0, f: ["Founded by", "Headquarters", "Owner"] },
+  engine: { n: "Game engines", count: 162, min: 3, person: 0, f: ["Developer", "Written in"] },
+  award: { n: "Video game awards and events", count: 33, min: 3, person: 0, f: ["Presented by"] },
+  designer: { n: "Game designers and developers", count: 221, min: 8, person: 1, f: ["Known for", "Employer", "Awards"] },
+  player: { n: "Esports players and streamers", count: 187, min: 5, person: 1, f: ["Team", "Game"] }
 } },
 ];
