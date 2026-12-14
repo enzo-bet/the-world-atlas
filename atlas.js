@@ -1,4 +1,4 @@
-/* All 28 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 29 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -27,7 +27,8 @@ window.ATLAS_META = {
     mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"],
     vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"],
     comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"],
-    film: ["https://world-movie-atlas.vercel.app/", "🎬", "World Movie Atlas", "Movies, animation, actors and directors"]
+    film: ["https://world-movie-atlas.vercel.app/", "🎬", "World Movie Atlas", "Movies, animation, actors and directors"],
+    tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -707,5 +708,20 @@ window.ATLASES = [
   writer: { n: "Screenwriters", count: 3789, min: 25, person: 1, f: ["Known for", "Awards"] },
   composer: { n: "Film composers", count: 991, min: 10, person: 1, f: ["Known for", "Awards"] },
   crew: { n: "Producers and cinematographers", count: 3595, min: 20, person: 1, f: ["Known for", "Awards"] }
+} },
+{ id: "tv", search: "EDU_SEARCH", K: {
+    show: ["TV shows", "📺", "#38bdf8", "Shows"], animated: ["Animated TV shows", "🧸", "#f472b6", "Shows"], mini: ["Miniseries", "🎞️", "#a855f7", "Shows"], program: ["Talk, game, reality and news shows", "🎤", "#ffd166", "Shows"], character: ["TV characters", "🦸", "#2fd475", "Shows"],
+    channel: ["TV channels and networks", "📡", "#9fb2c9", "Industry"], award: ["TV awards", "🏆", "#f2c38b", "Industry"],
+    actor: ["TV actors", "⭐", "#ff8a5c", "People"], presenter: ["TV presenters and hosts", "🎙️", "#7ee0a8", "People"]
+  }, G: ["Shows", "Industry", "People"], GI: { Shows: "📺", Industry: "📡", People: "⭐" }, GN: { Shows: "Series, cartoons, miniseries, talk and game shows, and characters", Industry: "Channels, networks and awards", People: "Actors, presenters and hosts" }, NUM: {}, T: {
+  show: { n: "TV shows", count: 4444, min: 10, person: 0, f: ["Created by", "Starring", "Network", "Made by", "Awards"] },
+  animated: { n: "Animated TV shows", count: 1621, min: 6, person: 0, f: ["Created by", "Voices", "Network", "Made by"] },
+  mini: { n: "Miniseries", count: 760, min: 5, person: 0, f: ["Created by", "Starring", "Network"] },
+  program: { n: "Talk, game, reality and news shows", count: 395, min: 8, person: 0, f: ["Presented by", "Network"] },
+  character: { n: "TV characters", count: 1587, min: 6, person: 0, f: ["Appears in", "Played by", "Created by"] },
+  channel: { n: "TV channels and networks", count: 374, min: 8, person: 0, f: ["Owner", "Headquarters"] },
+  award: { n: "TV awards", count: 90, min: 3, person: 0, f: ["Presented by"] },
+  actor: { n: "TV actors", count: 2633, min: 35, person: 1, f: ["Awards", "Spouse"] },
+  presenter: { n: "TV presenters and hosts", count: 966, min: 20, person: 1, f: ["Known for", "Employer", "Awards"] }
 } },
 ];
