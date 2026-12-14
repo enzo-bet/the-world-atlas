@@ -1,4 +1,4 @@
-/* All 34 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 35 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -33,7 +33,8 @@ window.ATLAS_META = {
     anime: ["https://world-anime-atlas.vercel.app/", "🌸", "World Anime and Manga Atlas", "Anime, manga, characters and voice actors"],
     school: ["https://world-school-atlas.vercel.app/", "🎓", "World School Atlas", "Universities, colleges and famous schools"],
     lang: ["https://world-language-atlas.vercel.app/", "🗣️", "World Language Atlas", "Languages, alphabets and the history of writing"],
-    alcohol: ["https://world-drinks-atlas.vercel.app/", "🍷", "World Drinks Atlas", "Beer, wine, spirits and cocktails (18+)"]
+    alcohol: ["https://world-drinks-atlas.vercel.app/", "🍷", "World Drinks Atlas", "Beer, wine, spirits and cocktails (18+)"],
+    atom: ["https://world-atom-atlas.vercel.app/", "⚛️", "World Atom Atlas", "Chemistry, physics and every element"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -804,5 +805,26 @@ window.ATLASES = [
   brewery: { n: "Breweries", count: 123, min: 8, person: 0, f: ["Founded by", "Owner", "Headquarters"] },
   winery: { n: "Wineries and wine houses", count: 102, min: 5, person: 0, f: ["Founded by", "Owner", "Located in"] },
   distillery: { n: "Distilleries", count: 50, min: 4, person: 0, f: ["Founded by", "Owner", "Located in"] }
+} },
+{ id: "atom", search: "EDU_SEARCH", K: {
+    element: ["Chemical elements", "⚛️", "#22d3ee", "Matter"], isotope: ["Isotopes", "☢️", "#a3e635", "Matter"], particle: ["Subatomic particles", "🔬", "#f472b6", "Matter"], molecule: ["Molecules and compounds", "🧪", "#c084fc", "Matter"],
+    reaction: ["Chemical and nuclear reactions", "💥", "#ff8a5c", "Science"], law: ["Laws and theories", "📐", "#60a5fa", "Science"], force: ["Forces and physical quantities", "🧲", "#f87171", "Science"], unit: ["Units of measurement", "📏", "#facc15", "Science"], experiment: ["Famous experiments", "🧫", "#34d399", "Science"],
+    reactor: ["Nuclear reactor types", "🏭", "#fb923c", "Nuclear"], plant: ["Nuclear power plants", "⚡", "#fde047", "Nuclear"], event: ["Nuclear accidents and tests", "⚠️", "#ef4444", "Nuclear"],
+    chemist: ["Chemists", "👩‍🔬", "#a78bfa", "People"], physicist: ["Physicists", "🧑‍🔬", "#38bdf8", "People"]
+  }, G: ["Matter", "Science", "Nuclear", "People"], GI: { Matter: "⚛️", Science: "📐", Nuclear: "☢️", People: "🧑‍🔬" }, GN: { Matter: "Elements, isotopes, particles and molecules", Science: "Reactions, laws, forces, units and experiments", Nuclear: "Reactors, power plants, accidents and tests", People: "Chemists and physicists" }, NUM: {}, T: {
+  element: { n: "Chemical elements", count: 164, min: 1, person: 0, f: ["Discovered by", "Group", "Period"] },
+  isotope: { n: "Isotopes", count: 254, min: 5, person: 0, f: ["Decays to", "Discovered by"] },
+  molecule: { n: "Molecules and compounds", count: 1873, min: 25, person: 0, f: ["Made of", "Discovered by", "Used for"] },
+  particle: { n: "Subatomic particles", count: 61, min: 6, person: 0, f: ["Discovered by", "Made of"] },
+  reaction: { n: "Chemical and nuclear reactions", count: 425, min: 6, person: 0, f: ["Named after", "Discovered by"] },
+  reactor: { n: "Nuclear reactor types", count: 126, min: 4, person: 0, f: ["Fuel", "Made by"] },
+  plant: { n: "Nuclear power plants", count: 303, min: 5, person: 0, f: ["Operator", "Reactor type", "Location"] },
+  event: { n: "Nuclear accidents and tests", count: 86, min: 6, person: 0, f: ["Location"] },
+  law: { n: "Laws and theories of physics and chemistry", count: 252, min: 6, person: 0, f: ["Named after", "Discovered by", "Field"] },
+  force: { n: "Forces and physical quantities", count: 57, min: 25, person: 0, f: ["Unit", "Symbol"] },
+  unit: { n: "Units of measurement", count: 546, min: 12, person: 0, f: ["Measures", "Symbol", "Named after"] },
+  experiment: { n: "Famous experiments", count: 150, min: 6, person: 0, f: ["Performed by", "Field"] },
+  chemist: { n: "Chemists", count: 543, min: 30, person: 1, f: ["Known for", "Awards", "Field"] },
+  physicist: { n: "Physicists", count: 678, min: 40, person: 1, f: ["Known for", "Awards", "Field"] }
 } },
 ];
