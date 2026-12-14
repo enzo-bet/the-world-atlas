@@ -1,4 +1,4 @@
-/* All 30 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 31 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -29,7 +29,8 @@ window.ATLAS_META = {
     comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"],
     film: ["https://world-movie-atlas.vercel.app/", "🎬", "World Movie Atlas", "Movies, animation, actors and directors"],
     tv: ["https://world-tv-atlas.vercel.app/", "📺", "World TV Atlas", "TV shows, cartoons, channels and stars"],
-    book: ["https://world-book-atlas.vercel.app/", "📚", "World Book Atlas", "Novels, poems, plays and the writers behind them"]
+    book: ["https://world-book-atlas.vercel.app/", "📚", "World Book Atlas", "Novels, poems, plays and the writers behind them"],
+    anime: ["https://world-anime-atlas.vercel.app/", "🌸", "World Anime and Manga Atlas", "Anime, manga, characters and voice actors"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -743,5 +744,19 @@ window.ATLASES = [
   poet: { n: "Poets", count: 2211, min: 30, person: 1, f: ["Notable works", "Awards", "Movement"] },
   playwright: { n: "Playwrights", count: 1207, min: 25, person: 1, f: ["Notable works", "Awards"] },
   kids: { n: "Children's authors", count: 961, min: 15, person: 1, f: ["Notable works", "Awards"] }
+} },
+{ id: "anime", search: "EDU_SEARCH", K: {
+    anime: ["Anime series", "📺", "#ff5fa2", "Anime"], movie: ["Anime movies", "🎬", "#7c5cff", "Anime"], character: ["Anime and manga characters", "🦸", "#ffd84d", "Anime"], studio: ["Animation studios", "🏢", "#2fd475", "Anime"],
+    manga: ["Manga", "📖", "#5ab4ff", "Manga"], lightnovel: ["Light novels", "📘", "#c084fc", "Manga"],
+    mangaka: ["Manga artists", "✏️", "#ff8a5c", "People"], seiyu: ["Voice actors", "🎙️", "#7ee0a8", "People"]
+  }, G: ["Anime", "Manga", "People"], GI: { Anime: "📺", Manga: "📖", People: "🎙️" }, GN: { Anime: "Anime series, movies, characters and studios", Manga: "Manga and light novels", People: "Manga artists and voice actors" }, NUM: {}, T: {
+  anime: { n: "Anime series", count: 1269, min: 4, person: 0, f: ["Studio", "Director", "Based on", "Network"] },
+  movie: { n: "Anime movies", count: 599, min: 4, person: 0, f: ["Director", "Studio", "Based on", "Music by"] },
+  manga: { n: "Manga", count: 2914, min: 4, person: 0, f: ["Author", "Illustrator", "Publisher", "Magazine"] },
+  lightnovel: { n: "Light novels", count: 639, min: 3, person: 0, f: ["Author", "Illustrator", "Publisher"] },
+  character: { n: "Anime and manga characters", count: 733, min: 4, person: 0, f: ["Appears in", "Created by", "Voiced by"] },
+  studio: { n: "Animation studios", count: 195, min: 4, person: 0, f: ["Founded by", "Headquarters", "Owner"] },
+  mangaka: { n: "Manga artists", count: 686, min: 5, person: 1, f: ["Notable works", "Awards"] },
+  seiyu: { n: "Voice actors", count: 1107, min: 7, person: 1, f: ["Awards", "Agency"] }
 } },
 ];
