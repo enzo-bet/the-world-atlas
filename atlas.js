@@ -1,4 +1,4 @@
-/* All 37 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 38 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -36,7 +36,8 @@ window.ATLAS_META = {
     alcohol: ["https://world-drinks-atlas.vercel.app/", "🍷", "World Drinks Atlas", "Beer, wine, spirits and cocktails (18+)"],
     atom: ["https://world-atom-atlas.vercel.app/", "⚛️", "World Atom Atlas", "Chemistry, physics and every element"],
     plumb: ["https://world-plumbing-atlas.vercel.app/", "🚿", "World Plumbing Atlas", "Fixtures, pipes, valves and how-to guides"],
-    woodwork: ["https://world-woodworking-atlas.vercel.app/", "🪚", "World Woodworking Atlas", "Tools, woods, joints and how-to guides"]
+    woodwork: ["https://world-woodworking-atlas.vercel.app/", "🪚", "World Woodworking Atlas", "Tools, woods, joints and how-to guides"],
+    electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -851,5 +852,18 @@ window.ATLASES = [
   wood: { n: "Woods and timber", count: 91, min: 3, person: 0, f: ["From the tree", "Used for"] },
   joint: { n: "Woodworking joints", count: 23, min: 1, person: 0, f: ["Invented by", "Made from", "Used for"] },
   craft: { n: "Woodworking crafts and techniques", count: 29, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
+} },
+{ id: "electric", search: "EDU_SEARCH", K: {
+    connector: ["Plugs, sockets and connectors", "🔌", "#facc15", "Wiring"],
+    cable: ["Wires and cables", "🧵", "#f97316", "Wiring"],
+    switch: ["Switches and circuit breakers", "🎚️", "#38bdf8", "Control"],
+    lamp: ["Lamps and lighting", "💡", "#fde047", "Devices"],
+    motor: ["Electric motors", "⚙️", "#a3e635", "Devices"]
+  }, G: ["Wiring", "Control", "Devices"], GI: { Wiring: "🔌", Control: "🎚️", Devices: "💡" }, GN: { Wiring: "Plugs, sockets and connectors, wires and cables", Control: "Switches and circuit breakers", Devices: "Lamps and lighting, electric motors" }, NUM: {}, T: {
+  connector: { n: "Plugs, sockets and connectors", count: 258, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  cable: { n: "Wires and cables", count: 89, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  switch: { n: "Switches and circuit breakers", count: 96, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  lamp: { n: "Lamps and lighting", count: 135, min: 3, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  motor: { n: "Electric motors", count: 52, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
 } },
 ];
