@@ -1,4 +1,4 @@
-/* All 40 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 41 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -39,7 +39,8 @@ window.ATLAS_META = {
     woodwork: ["https://world-woodworking-atlas.vercel.app/", "🪚", "World Woodworking Atlas", "Tools, woods, joints and how-to guides"],
     electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"],
     mason: ["https://world-masonry-atlas.vercel.app/", "🧱", "World Masonry Atlas", "Bricks, stone, concrete and how-to guides"],
-    weld: ["https://world-welding-atlas.vercel.app/", "🔥", "World Welding Atlas", "Welding methods, metalwork and how-to guides"]
+    weld: ["https://world-welding-atlas.vercel.app/", "🔥", "World Welding Atlas", "Welding methods, metalwork and how-to guides"],
+    space: ["https://world-space-atlas.vercel.app/", "🪐", "World Space Atlas", "Planets, stars, galaxies and space missions"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -883,5 +884,32 @@ window.ATLASES = [
   }, G: ["Welding", "Metalwork"], GI: { Welding: "🔥", Metalwork: "⚒️" }, GN: { Welding: "Welding methods", Metalwork: "Metalworking processes" }, NUM: {}, T: {
   welding: { n: "Welding methods", count: 56, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
   metalwork: { n: "Metalworking processes", count: 122, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
+} },
+{ id: "space", search: "EDU_SEARCH", K: {
+    planet: ["Planets, dwarf planets and exoplanets", "🪐", "#818cf8", "Solar system"],
+    moon: ["Moons", "🌙", "#cbd5e1", "Solar system"],
+    comet: ["Comets and asteroids", "☄️", "#facc15", "Solar system"],
+    star: ["Stars", "⭐", "#fde047", "Deep space"],
+    galaxy: ["Galaxies", "🌌", "#c084fc", "Deep space"],
+    nebula: ["Nebulae and star clusters", "✨", "#f472b6", "Deep space"],
+    constellation: ["Constellations", "🌠", "#60a5fa", "Deep space"],
+    probe: ["Space probes and rovers", "🛰️", "#34d399", "Exploration"],
+    telescope: ["Telescopes and observatories", "🔭", "#22d3ee", "Exploration"],
+    mission: ["Crewed spaceflights and stations", "👩‍🚀", "#fb7185", "Exploration"],
+    rocket: ["Rockets, launchers and space shuttles", "🚀", "#f97316", "Exploration"],
+    agency: ["Space agencies", "🏛️", "#a3e635", "Exploration"]
+  }, G: ["Solar system", "Deep space", "Exploration"], GI: { "Solar system": "🪐", "Deep space": "⭐", Exploration: "🛰️" }, GN: { "Solar system": "Planets, dwarf planets and exoplanets, moons, comets and asteroids", "Deep space": "Stars, galaxies, nebulae and star clusters, constellations", Exploration: "Space probes and rovers, telescopes and observatories, crewed spaceflights and stations, rockets, launchers and space shuttles, space agencies" }, NUM: {}, T: {
+  planet: { n: "Planets, dwarf planets and exoplanets", count: 300, min: 5, person: 0, f: ["Discovered by", "Orbits"] },
+  moon: { n: "Moons", count: 305, min: 4, person: 0, f: ["Discovered by", "Orbits"] },
+  star: { n: "Stars", count: 176, min: 20, person: 0, f: ["Constellation"] },
+  galaxy: { n: "Galaxies", count: 400, min: 20, person: 0, f: ["Constellation"] },
+  nebula: { n: "Nebulae and star clusters", count: 400, min: 8, person: 0, f: ["Constellation"] },
+  constellation: { n: "Constellations", count: 86, min: 5, person: 0, f: ["Brightest star"] },
+  comet: { n: "Comets and asteroids", count: 299, min: 15, person: 0, f: ["Discovered by"] },
+  probe: { n: "Space probes and rovers", count: 219, min: 10, person: 0, f: ["Operator", "Made by"] },
+  telescope: { n: "Telescopes and observatories", count: 117, min: 10, person: 0, f: ["Operator"] },
+  mission: { n: "Crewed spaceflights and stations", count: 474, min: 10, person: 0, f: ["Crew", "Operator"] },
+  rocket: { n: "Rockets, launchers and space shuttles", count: 53, min: 8, person: 0, f: ["Made by", "Operator"] },
+  agency: { n: "Space agencies", count: 66, min: 5, person: 0, f: ["Headquarters"] }
 } },
 ];
