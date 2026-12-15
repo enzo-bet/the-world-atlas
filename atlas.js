@@ -1,4 +1,4 @@
-/* All 41 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 42 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -40,7 +40,8 @@ window.ATLAS_META = {
     electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"],
     mason: ["https://world-masonry-atlas.vercel.app/", "🧱", "World Masonry Atlas", "Bricks, stone, concrete and how-to guides"],
     weld: ["https://world-welding-atlas.vercel.app/", "🔥", "World Welding Atlas", "Welding methods, metalwork and how-to guides"],
-    space: ["https://world-space-atlas.vercel.app/", "🪐", "World Space Atlas", "Planets, stars, galaxies and space missions"]
+    space: ["https://world-space-atlas.vercel.app/", "🪐", "World Space Atlas", "Planets, stars, galaxies and space missions"],
+    mineral: ["https://world-minerals-atlas.vercel.app/", "💎", "World Rocks and Minerals Atlas", "Minerals, rocks, gems, fossils and meteorites"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -911,5 +912,20 @@ window.ATLASES = [
   mission: { n: "Crewed spaceflights and stations", count: 474, min: 10, person: 0, f: ["Crew", "Operator"] },
   rocket: { n: "Rockets, launchers and space shuttles", count: 53, min: 8, person: 0, f: ["Made by", "Operator"] },
   agency: { n: "Space agencies", count: 66, min: 5, person: 0, f: ["Headquarters"] }
+} },
+{ id: "mineral", search: "EDU_SEARCH", K: {
+    mineral: ["Minerals", "🔷", "#a78bfa", "Minerals"],
+    rock: ["Rocks", "🪨", "#a8a29e", "Minerals"],
+    gem: ["Gemstones", "💎", "#34d399", "Gems"],
+    famousgem: ["Famous diamonds and crown jewels", "👑", "#f59e0b", "Gems"],
+    fossil: ["Famous fossils", "🦴", "#fb923c", "Finds"],
+    meteorite: ["Meteorites and impact craters", "☄️", "#f472b6", "Finds"]
+  }, G: ["Minerals", "Gems", "Finds"], GI: { Minerals: "🔷", Gems: "💎", Finds: "🦴" }, GN: { Minerals: "Minerals, rocks", Gems: "Gemstones, famous diamonds and crown jewels", Finds: "Famous fossils, meteorites and impact craters" }, NUM: {}, T: {
+  mineral: { n: "Minerals", count: 798, min: 8, person: 0, f: ["Formula", "Crystal system", "Named after"] },
+  rock: { n: "Rocks", count: 405, min: 8, person: 0, f: ["Made of"] },
+  gem: { n: "Gemstones", count: 75, min: 6, person: 0, f: ["Formula"] },
+  famousgem: { n: "Famous diamonds and crown jewels", count: 105, min: 3, person: 0, f: ["Owner", "Location"] },
+  fossil: { n: "Famous fossils", count: 144, min: 4, person: 0, f: ["Taxon", "Found by", "Location"] },
+  meteorite: { n: "Meteorites and craters", count: 500, min: 6, person: 0, f: ["Location"] }
 } },
 ];
