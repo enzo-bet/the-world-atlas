@@ -1,4 +1,4 @@
-/* All 47 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 48 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -46,7 +46,8 @@ window.ATLAS_META = {
     transport: ["https://world-transport-atlas.vercel.app/", "🚆", "World Transport Atlas", "Planes, trains, ships, buses and more"],
     travel: ["https://world-travel-atlas.vercel.app/", "🧳", "World Travel Atlas", "Cities, World Heritage Sites and natural wonders"],
     holiday: ["https://world-holidays-atlas.vercel.app/", "🎉", "World Holidays Atlas", "Holidays, festivals and special days around the world"],
-    relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"]
+    relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"],
+    invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1055,5 +1056,22 @@ window.ATLASES = [
   philosopher: { n: "Philosophers", count: 1039, min: 40, person: 1, f: ["Movement", "Notable work", "Influenced by"] },
   school: { n: "Philosophical schools, movements and theories", count: 444, min: 5, person: 0, f: ["Founded by", "Influenced by", "Field"] },
   concept: { n: "Philosophical ideas, paradoxes and biases", count: 553, min: 5, person: 0, f: ["Field", "Named after", "Proposed by"] }
+} },
+{ id: "invent", search: "EDU_SEARCH", K: {
+    invention: ["Inventions and technologies", "💡", "#fbbf24", "Inventions"],
+    machine: ["Machines and engines", "⚙️", "#38bdf8", "Inventions"],
+    device: ["Everyday devices", "🔋", "#60a5fa", "Inventions"],
+    tool: ["Tools", "🔨", "#f59e0b", "Things we use"],
+    appliance: ["Home appliances and kitchen tools", "🧺", "#f472b6", "Things we use"],
+    instrument: ["Measuring and scientific instruments", "🔭", "#34d399", "Things we use"],
+    inventor: ["Inventors", "🧑‍🔬", "#c084fc", "People"]
+  }, G: ["Inventions", "Things we use", "People"], GI: { "Inventions": "💡", "Things we use": "🔨", "People": "🧑‍🔬" }, GN: { "Inventions": "Inventions and technologies, machines and engines, everyday devices", "Things we use": "Tools, home appliances and kitchen tools, measuring and scientific instruments", "People": "Inventors" }, NUM: {}, T: {
+  invention: { n: "Inventions and technologies", count: 371, min: 20, person: 0, f: ["Invented by", "Used for"] },
+  machine: { n: "Machines and engines", count: 335, min: 10, person: 0, f: ["Type of", "Invented by"] },
+  device: { n: "Everyday devices", count: 408, min: 15, person: 0, f: ["Type of", "Invented by"] },
+  tool: { n: "Tools", count: 367, min: 12, person: 0, f: ["Type of", "Invented by", "Made of"] },
+  appliance: { n: "Home appliances and kitchen tools", count: 316, min: 10, person: 0, f: ["Type of", "Invented by"] },
+  instrument: { n: "Measuring and scientific instruments", count: 295, min: 10, person: 0, f: ["Measures", "Invented by"] },
+  inventor: { n: "Inventors", count: 591, min: 25, person: 1, f: ["Known for", "Awards"] }
 } },
 ];
