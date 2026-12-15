@@ -1,4 +1,4 @@
-/* All 38 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 39 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -37,7 +37,8 @@ window.ATLAS_META = {
     atom: ["https://world-atom-atlas.vercel.app/", "⚛️", "World Atom Atlas", "Chemistry, physics and every element"],
     plumb: ["https://world-plumbing-atlas.vercel.app/", "🚿", "World Plumbing Atlas", "Fixtures, pipes, valves and how-to guides"],
     woodwork: ["https://world-woodworking-atlas.vercel.app/", "🪚", "World Woodworking Atlas", "Tools, woods, joints and how-to guides"],
-    electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"]
+    electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"],
+    mason: ["https://world-masonry-atlas.vercel.app/", "🧱", "World Masonry Atlas", "Bricks, stone, concrete and how-to guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -865,5 +866,14 @@ window.ATLASES = [
   switch: { n: "Switches and circuit breakers", count: 96, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
   lamp: { n: "Lamps and lighting", count: 135, min: 3, person: 0, f: ["Invented by", "Made from", "Used for"] },
   motor: { n: "Electric motors", count: 52, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
+} },
+{ id: "mason", search: "EDU_SEARCH", K: {
+    brick: ["Bricks and blocks", "🧱", "#ef6c4a", "Materials"],
+    stone: ["Building stones and masonry", "🪨", "#a8a29e", "Materials"],
+    concrete: ["Concrete and cement", "🏗️", "#facc15", "Materials"]
+  }, G: ["Materials"], GI: { Materials: "🧱" }, GN: { Materials: "Bricks and blocks, building stones and masonry, concrete and cement" }, NUM: {}, T: {
+  brick: { n: "Bricks and blocks", count: 26, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  stone: { n: "Building stones and masonry", count: 80, min: 4, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  concrete: { n: "Concrete and cement", count: 50, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
 } },
 ];
