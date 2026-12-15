@@ -1,4 +1,4 @@
-/* All 51 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 52 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -50,7 +50,8 @@ window.ATLAS_META = {
     invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"],
     math: ["https://world-math-atlas.vercel.app/", "🧮", "World Math Atlas", "Theorems, shapes, mathematicians and simple explainers"],
     disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"],
-    toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"]
+    toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"],
+    hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1143,5 +1144,20 @@ window.ATLASES = [
   trad: { n: "Traditional, children's and dice games", count: 89, min: 8, person: 0, f: ["Played with"] },
   maker: { n: "Toy makers", count: 25, min: 6, person: 0, f: ["Founded by", "Headquarters"] },
   museum: { n: "Toy museums", count: 82, min: 2, person: 0, f: ["Located in"] }
+} },
+{ id: "hobby", search: "EDU_SEARCH", K: {
+    hobby: ["Hobbies and pastimes", "🎨", "#a78bfa", "Hobbies"],
+    craft: ["Crafts and handicrafts", "🏺", "#f97316", "Crafts"],
+    needle: ["Needlework and stitches", "🧵", "#f472b6", "Crafts"],
+    collect: ["Collecting", "🗃️", "#facc15", "Hobbies"],
+    outdoor: ["Outdoor activities", "🏕️", "#34d399", "Hobbies"],
+    dance: ["Dances and dance styles", "💃", "#fb7185", "Dance"]
+  }, G: ["Hobbies", "Crafts", "Dance"], GI: { "Hobbies": "🎨", "Crafts": "🏺", "Dance": "💃" }, GN: { "Hobbies": "Hobbies and pastimes, collecting, outdoor activities", "Crafts": "Crafts and handicrafts, needlework and stitches", "Dance": "Dances and dance styles" }, NUM: {}, T: {
+  hobby: { n: "Hobbies and pastimes", count: 75, min: 8, person: 0, f: ["Type of", "Uses"] },
+  craft: { n: "Crafts and handicrafts", count: 151, min: 6, person: 0, f: ["Type of", "Uses", "Made of"] },
+  needle: { n: "Needlework and stitches", count: 84, min: 4, person: 0, f: ["Type of"] },
+  collect: { n: "Collecting", count: 27, min: 4, person: 0, f: ["Type of"] },
+  outdoor: { n: "Outdoor activities", count: 37, min: 8, person: 0, f: ["Type of"] },
+  dance: { n: "Dances and dance styles", count: 421, min: 10, person: 0, f: ["Type of", "Music"] }
 } },
 ];
