@@ -1,4 +1,4 @@
-/* All 42 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 43 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -41,7 +41,8 @@ window.ATLAS_META = {
     mason: ["https://world-masonry-atlas.vercel.app/", "🧱", "World Masonry Atlas", "Bricks, stone, concrete and how-to guides"],
     weld: ["https://world-welding-atlas.vercel.app/", "🔥", "World Welding Atlas", "Welding methods, metalwork and how-to guides"],
     space: ["https://world-space-atlas.vercel.app/", "🪐", "World Space Atlas", "Planets, stars, galaxies and space missions"],
-    mineral: ["https://world-minerals-atlas.vercel.app/", "💎", "World Rocks and Minerals Atlas", "Minerals, rocks, gems, fossils and meteorites"]
+    mineral: ["https://world-minerals-atlas.vercel.app/", "💎", "World Rocks and Minerals Atlas", "Minerals, rocks, gems, fossils and meteorites"],
+    art: ["https://world-art-atlas.vercel.app/", "🎨", "World Art Atlas", "Paintings, sculptures, artists and museums"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -927,5 +928,24 @@ window.ATLASES = [
   famousgem: { n: "Famous diamonds and crown jewels", count: 105, min: 3, person: 0, f: ["Owner", "Location"] },
   fossil: { n: "Famous fossils", count: 144, min: 4, person: 0, f: ["Taxon", "Found by", "Location"] },
   meteorite: { n: "Meteorites and craters", count: 500, min: 6, person: 0, f: ["Location"] }
+} },
+{ id: "art", search: "EDU_SEARCH", K: {
+    painting: ["Famous paintings", "🖼️", "#fbbf24", "Artworks"],
+    sculpture: ["Famous sculptures", "🗿", "#a8a29e", "Artworks"],
+    photo: ["Famous photographs", "📷", "#94a3b8", "Artworks"],
+    movement: ["Art movements and styles", "🌀", "#c084fc", "Artworks"],
+    museum: ["Art museums and galleries", "🏛️", "#60a5fa", "Places"],
+    painter: ["Painters", "🎨", "#f472b6", "Artists"],
+    sculptor: ["Sculptors", "⛏️", "#fb923c", "Artists"],
+    photographer: ["Photographers", "📸", "#34d399", "Artists"]
+  }, G: ["Artworks", "Places", "Artists"], GI: { "Artworks": "🖼️", "Places": "🏛️", "Artists": "🎨" }, GN: { "Artworks": "Famous paintings, famous sculptures, famous photographs, art movements and styles", "Places": "Art museums and galleries", "Artists": "Painters, sculptors, photographers" }, NUM: {}, T: {
+  painting: { n: "Famous paintings", count: 600, min: 0, person: 0, f: ["Artist", "Museum", "Movement", "Made of"] },
+  sculpture: { n: "Famous sculptures", count: 516, min: 8, person: 0, f: ["Artist", "Location", "Made of"] },
+  photo: { n: "Famous photographs", count: 91, min: 5, person: 0, f: ["Photographer"] },
+  movement: { n: "Art movements and styles", count: 326, min: 8, person: 0, f: ["Key artists", "Followed by"] },
+  museum: { n: "Art museums and galleries", count: 422, min: 15, person: 0, f: ["Located in", "Director"] },
+  painter: { n: "Painters", count: 486, min: 40, person: 1, f: ["Movement", "Notable work"] },
+  sculptor: { n: "Sculptors", count: 213, min: 25, person: 1, f: ["Movement", "Notable work"] },
+  photographer: { n: "Photographers", count: 109, min: 25, person: 1, f: ["Notable work"] }
 } },
 ];
