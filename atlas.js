@@ -1,4 +1,4 @@
-/* All 39 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 40 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
@@ -38,7 +38,8 @@ window.ATLAS_META = {
     plumb: ["https://world-plumbing-atlas.vercel.app/", "🚿", "World Plumbing Atlas", "Fixtures, pipes, valves and how-to guides"],
     woodwork: ["https://world-woodworking-atlas.vercel.app/", "🪚", "World Woodworking Atlas", "Tools, woods, joints and how-to guides"],
     electric: ["https://world-electrical-atlas.vercel.app/", "⚡", "World Electrical Atlas", "Plugs, cables, switches, lamps and how-to guides"],
-    mason: ["https://world-masonry-atlas.vercel.app/", "🧱", "World Masonry Atlas", "Bricks, stone, concrete and how-to guides"]
+    mason: ["https://world-masonry-atlas.vercel.app/", "🧱", "World Masonry Atlas", "Bricks, stone, concrete and how-to guides"],
+    weld: ["https://world-welding-atlas.vercel.app/", "🔥", "World Welding Atlas", "Welding methods, metalwork and how-to guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -875,5 +876,12 @@ window.ATLASES = [
   brick: { n: "Bricks and blocks", count: 26, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
   stone: { n: "Building stones and masonry", count: 80, min: 4, person: 0, f: ["Invented by", "Made from", "Used for"] },
   concrete: { n: "Concrete and cement", count: 50, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
+} },
+{ id: "weld", search: "EDU_SEARCH", K: {
+    welding: ["Welding methods", "🔥", "#f97316", "Welding"],
+    metalwork: ["Metalworking processes", "⚒️", "#60a5fa", "Metalwork"]
+  }, G: ["Welding", "Metalwork"], GI: { Welding: "🔥", Metalwork: "⚒️" }, GN: { Welding: "Welding methods", Metalwork: "Metalworking processes" }, NUM: {}, T: {
+  welding: { n: "Welding methods", count: 56, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] },
+  metalwork: { n: "Metalworking processes", count: 122, min: 2, person: 0, f: ["Invented by", "Made from", "Used for"] }
 } },
 ];
