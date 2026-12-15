@@ -1,4 +1,4 @@
-/* All 44 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 45 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -43,7 +43,8 @@ window.ATLAS_META = {
     space: ["https://world-space-atlas.vercel.app/", "🪐", "World Space Atlas", "Planets, stars, galaxies and space missions"],
     mineral: ["https://world-minerals-atlas.vercel.app/", "💎", "World Rocks and Minerals Atlas", "Minerals, rocks, gems, fossils and meteorites"],
     art: ["https://world-art-atlas.vercel.app/", "🎨", "World Art Atlas", "Paintings, sculptures, artists and museums"],
-    transport: ["https://world-transport-atlas.vercel.app/", "🚆", "World Transport Atlas", "Planes, trains, ships, buses and more"]
+    transport: ["https://world-transport-atlas.vercel.app/", "🚆", "World Transport Atlas", "Planes, trains, ships, buses and more"],
+    travel: ["https://world-travel-atlas.vercel.app/", "🧳", "World Travel Atlas", "Cities, World Heritage Sites and natural wonders"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -985,5 +986,30 @@ window.ATLASES = [
   special: { n: "Special vehicles", count: 264, min: 1, person: 0, f: ["Maker"] },
   bicycle: { n: "Bicycles", count: 102, min: 1, person: 0, f: ["Maker"] },
   military: { n: "Military vehicles and tanks", count: 800, min: 1, person: 0, f: ["Maker"] }
+} },
+{ id: "travel", search: "EDU_SEARCH", K: {
+    city: ["Great cities to visit", "🏙️", "#2dd4bf", "Cities"],
+    heritage: ["World Heritage Sites", "🏛️", "#fb923c", "Sights"],
+    street: ["Famous streets and squares", "🚶", "#f472b6", "Sights"],
+    themepark: ["Theme and amusement parks", "🎢", "#c084fc", "Sights"],
+    garden: ["Famous gardens and city parks", "🌷", "#4ade80", "Sights"],
+    park: ["National parks", "🏞️", "#22c55e", "Nature"],
+    waterfall: ["Waterfalls", "💦", "#38bdf8", "Nature"],
+    lake: ["Lakes", "🌊", "#60a5fa", "Nature"],
+    beach: ["Beaches", "🏖️", "#facc15", "Coast"],
+    island: ["Famous islands", "🏝️", "#34d399", "Coast"],
+    ski: ["Ski resorts", "⛷️", "#e0f2fe", "Mountains"]
+  }, G: ["Cities", "Sights", "Nature", "Coast", "Mountains"], GI: { "Cities": "🏙️", "Sights": "🏛️", "Nature": "🏞️", "Coast": "🏖️", "Mountains": "⛷️" }, GN: { "Cities": "Great cities to visit", "Sights": "World heritage sites, famous streets and squares, theme and amusement parks, famous gardens and city parks", "Nature": "National parks, waterfalls, lakes", "Coast": "Beaches, famous islands", "Mountains": "Ski resorts" }, NUM: {}, T: {
+  city: { n: "Great cities to visit", count: 600, min: 70, person: 0, f: ["Population", "Twin towns"] },
+  heritage: { n: "World Heritage Sites", count: 876, min: 20, person: 0, f: ["Located in"] },
+  street: { n: "Famous streets and squares", count: 120, min: 25, person: 0, f: ["Located in"] },
+  themepark: { n: "Theme and amusement parks", count: 188, min: 8, person: 0, f: ["Operator", "Located in"] },
+  garden: { n: "Famous gardens and city parks", count: 153, min: 15, person: 0, f: ["Located in"] },
+  park: { n: "National parks", count: 794, min: 15, person: 0, f: ["Located in", "Area"] },
+  waterfall: { n: "Waterfalls", count: 219, min: 12, person: 0, f: ["Located in", "Height"] },
+  lake: { n: "Lakes", count: 210, min: 30, person: 0, f: ["Area"] },
+  beach: { n: "Beaches", count: 363, min: 6, person: 0, f: ["Located in"] },
+  island: { n: "Famous islands", count: 172, min: 60, person: 0, f: ["Area"] },
+  ski: { n: "Ski resorts", count: 184, min: 8, person: 0, f: ["Located in"] }
 } },
 ];
