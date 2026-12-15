@@ -1,4 +1,4 @@
-/* All 48 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 49 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -47,7 +47,8 @@ window.ATLAS_META = {
     travel: ["https://world-travel-atlas.vercel.app/", "🧳", "World Travel Atlas", "Cities, World Heritage Sites and natural wonders"],
     holiday: ["https://world-holidays-atlas.vercel.app/", "🎉", "World Holidays Atlas", "Holidays, festivals and special days around the world"],
     relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"],
-    invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"]
+    invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"],
+    math: ["https://world-math-atlas.vercel.app/", "🧮", "World Math Atlas", "Theorems, shapes, mathematicians and simple explainers"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1073,5 +1074,22 @@ window.ATLASES = [
   appliance: { n: "Home appliances and kitchen tools", count: 316, min: 10, person: 0, f: ["Type of", "Invented by"] },
   instrument: { n: "Measuring and scientific instruments", count: 295, min: 10, person: 0, f: ["Measures", "Invented by"] },
   inventor: { n: "Inventors", count: 591, min: 25, person: 1, f: ["Known for", "Awards"] }
+} },
+{ id: "math", search: "EDU_SEARCH", K: {
+    theorem: ["Theorems", "📐", "#60a5fa", "Ideas"],
+    problem: ["Conjectures and open problems", "❓", "#f472b6", "Ideas"],
+    mathconcept: ["Ideas and constants", "∞", "#a78bfa", "Ideas"],
+    shape: ["Shapes and solids", "🔺", "#fbbf24", "Ideas"],
+    branch: ["Branches of mathematics", "🌳", "#34d399", "Ideas"],
+    algorithm: ["Algorithms", "🔁", "#38bdf8", "Ideas"],
+    mathematician: ["Mathematicians", "🧑‍🏫", "#fb923c", "People"]
+  }, G: ["Ideas", "People"], GI: { "Ideas": "📐", "People": "🧑‍🏫" }, GN: { "Ideas": "Theorems, conjectures and open problems, ideas and constants, shapes and solids, branches of mathematics, algorithms", "People": "Mathematicians" }, NUM: {}, T: {
+  theorem: { n: "Theorems", count: 1486, min: 3, person: 0, f: ["Field", "Named after", "Proved by"] },
+  problem: { n: "Conjectures and open problems", count: 439, min: 2, person: 0, f: ["Field", "Named after", "Proposed by"] },
+  mathconcept: { n: "Mathematical ideas, shapes and constants", count: 475, min: 12, person: 0, f: ["Field", "Named after"] },
+  shape: { n: "Shapes, polygons and solids", count: 375, min: 10, person: 0, f: ["Faces", "Type of"] },
+  branch: { n: "Branches of mathematics", count: 120, min: 12, person: 0, f: ["Part of", "Studies"] },
+  algorithm: { n: "Algorithms", count: 411, min: 3, person: 0, f: ["Inventor", "Field"] },
+  mathematician: { n: "Mathematicians", count: 596, min: 30, person: 1, f: ["Known for", "Field", "Awards"] }
 } },
 ];
