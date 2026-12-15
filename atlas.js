@@ -1,4 +1,4 @@
-/* All 46 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 47 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -45,7 +45,8 @@ window.ATLAS_META = {
     art: ["https://world-art-atlas.vercel.app/", "🎨", "World Art Atlas", "Paintings, sculptures, artists and museums"],
     transport: ["https://world-transport-atlas.vercel.app/", "🚆", "World Transport Atlas", "Planes, trains, ships, buses and more"],
     travel: ["https://world-travel-atlas.vercel.app/", "🧳", "World Travel Atlas", "Cities, World Heritage Sites and natural wonders"],
-    holiday: ["https://world-holidays-atlas.vercel.app/", "🎉", "World Holidays Atlas", "Holidays, festivals and special days around the world"]
+    holiday: ["https://world-holidays-atlas.vercel.app/", "🎉", "World Holidays Atlas", "Holidays, festivals and special days around the world"],
+    relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1029,5 +1030,30 @@ window.ATLASES = [
   worldday: { n: "International days", count: 289, min: 6, person: 0, f: ["Date", "Organizer"] },
   festival: { n: "Festivals", count: 223, min: 8, person: 0, f: ["Date", "Located in"] },
   music: { n: "Music festivals", count: 145, min: 10, person: 0, f: ["Genre", "Located in"] }
+} },
+{ id: "relig", search: "EDU_SEARCH", K: {
+    religion: ["Religions", "🕊️", "#c4b5fd", "Faiths"],
+    denomination: ["Branches and denominations", "⛪", "#a78bfa", "Faiths"],
+    text: ["Sacred texts and scriptures", "📜", "#fbbf24", "Faiths"],
+    order: ["Religious orders", "🧎", "#f59e0b", "Faiths"],
+    pilgrimage: ["Pilgrimage sites", "🛕", "#fb923c", "Faiths"],
+    saint: ["Saints", "😇", "#fde68a", "People of faith"],
+    pope: ["Popes", "⛪", "#e5e7eb", "People of faith"],
+    theologian: ["Theologians and religious thinkers", "📿", "#d8b4fe", "People of faith"],
+    philosopher: ["Philosophers", "🤔", "#5eead4", "Philosophy"],
+    school: ["Schools of thought", "🏛️", "#2dd4bf", "Philosophy"],
+    concept: ["Ideas and paradoxes", "💡", "#99f6e4", "Philosophy"]
+  }, G: ["Faiths", "People of faith", "Philosophy"], GI: { "Faiths": "🕊️", "People of faith": "😇", "Philosophy": "🤔" }, GN: { "Faiths": "Religions, branches and denominations, sacred texts and scriptures, religious orders, pilgrimage sites", "People of faith": "Saints, popes, theologians and religious thinkers", "Philosophy": "Philosophers, schools of thought, ideas and paradoxes" }, NUM: {}, T: {
+  religion: { n: "Religions", count: 156, min: 5, person: 0, f: ["Founder", "Origin"] },
+  denomination: { n: "Branches and denominations", count: 358, min: 15, person: 0, f: ["Religion", "Founded by"] },
+  text: { n: "Sacred texts and scriptures", count: 490, min: 10, person: 0, f: ["Religion", "Author", "Language"] },
+  order: { n: "Religious orders", count: 195, min: 10, person: 0, f: ["Religion", "Founded by"] },
+  pilgrimage: { n: "Pilgrimage sites", count: 34, min: 8, person: 0, f: ["Religion", "Located in"] },
+  saint: { n: "Saints", count: 296, min: 30, person: 0, f: ["Feast day", "Patron of", "Religion"] },
+  pope: { n: "Popes", count: 269, min: 20, person: 0, f: ["Religion"] },
+  theologian: { n: "Theologians and religious thinkers", count: 400, min: 25, person: 1, f: ["Religion", "Notable work", "Influenced by"] },
+  philosopher: { n: "Philosophers", count: 1039, min: 40, person: 1, f: ["Movement", "Notable work", "Influenced by"] },
+  school: { n: "Philosophical schools, movements and theories", count: 444, min: 5, person: 0, f: ["Founded by", "Influenced by", "Field"] },
+  concept: { n: "Philosophical ideas, paradoxes and biases", count: 553, min: 5, person: 0, f: ["Field", "Named after", "Proposed by"] }
 } },
 ];
