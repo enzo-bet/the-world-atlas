@@ -1,4 +1,4 @@
-/* All 50 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 51 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -49,7 +49,8 @@ window.ATLAS_META = {
     relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"],
     invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"],
     math: ["https://world-math-atlas.vercel.app/", "🧮", "World Math Atlas", "Theorems, shapes, mathematicians and simple explainers"],
-    disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"]
+    disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"],
+    toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -246,7 +247,7 @@ window.ATLASES = [
   board: { n: "Board games and chess variants", count: 301, min: 6, person: 0, f: ["Designer", "Publisher"] },
   rpg: { n: "Role-playing games", count: 173, min: 3, person: 0, f: ["Designer", "Publisher"] },
   trad: { n: "Traditional, children's and dice games", count: 89, min: 8, person: 0, f: ["Played with"] },
-  toy: { n: "Toys", count: 330, min: 10, person: 0, f: ["Made by", "Invented by"] },
+  toy: { n: "Toys", count: 305, min: 10, person: 0, f: ["Made by", "Invented by"] },
   puzzle: { n: "Puzzles", count: 139, min: 5, person: 0, f: ["Invented by"] },
   videogame: { n: "Famous video games", count: 311, min: 35, person: 0, f: ["Developer", "Platform", "Series"] },
   series: { n: "Video game series", count: 338, min: 10, person: 0, f: ["Developer", "Publisher"] },
@@ -1121,5 +1122,26 @@ window.ATLASES = [
   nuclear: { n: "Nuclear disasters", count: 3, min: 4, person: 0, f: ["Place"] },
   aviation: { n: "Air disasters", count: 400, min: 10, person: 0, f: ["Aircraft", "Operator"] },
   shipwreck: { n: "Shipwrecks and sea disasters", count: 300, min: 10, person: 0, f: ["Place"] }
+} },
+{ id: "toy", search: "EDU_SEARCH", K: {
+    toy: ["Classic toys", "🪀", "#f472b6", "Toys"],
+    toyline: ["Toy lines and brands", "🏷️", "#facc15", "Toys"],
+    doll: ["Dolls, action figures and plush", "🪆", "#fb7185", "Toys"],
+    building: ["Building and construction toys", "🧱", "#f97316", "Toys"],
+    board: ["Board games", "♟️", "#4ade80", "Games"],
+    puzzle: ["Puzzles", "🧩", "#38bdf8", "Games"],
+    trad: ["Traditional and children&rsquo;s games", "🎲", "#a78bfa", "Games"],
+    maker: ["Toy makers", "🏭", "#94a3b8", "People and places"],
+    museum: ["Toy museums", "🏛️", "#c084fc", "People and places"]
+  }, G: ["Toys", "Games", "People and places"], GI: { "Toys": "🪀", "Games": "♟️", "People and places": "🏭" }, GN: { "Toys": "Classic toys, toy lines and brands, dolls, action figures and plush, building and construction toys", "Games": "Board games, puzzles, traditional and children&rsquo;s games", "People and places": "Toy makers, toy museums" }, NUM: {}, T: {
+  toy: { n: "Toys", count: 134, min: 10, person: 0, f: ["Made by", "Invented by"] },
+  toyline: { n: "Toy lines and brands", count: 75, min: 4, person: 0, f: ["Maker", "Inventor"] },
+  doll: { n: "Dolls, action figures and plush", count: 91, min: 4, person: 0, f: ["Maker", "Inventor"] },
+  building: { n: "Building and construction toys", count: 57, min: 3, person: 0, f: ["Maker", "Inventor"] },
+  board: { n: "Board games and chess variants", count: 301, min: 6, person: 0, f: ["Designer", "Publisher"] },
+  puzzle: { n: "Puzzles", count: 139, min: 5, person: 0, f: ["Invented by"] },
+  trad: { n: "Traditional, children's and dice games", count: 89, min: 8, person: 0, f: ["Played with"] },
+  maker: { n: "Toy makers", count: 25, min: 6, person: 0, f: ["Founded by", "Headquarters"] },
+  museum: { n: "Toy museums", count: 82, min: 2, person: 0, f: ["Located in"] }
 } },
 ];
