@@ -1,4 +1,4 @@
-/* All 45 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 46 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -44,7 +44,8 @@ window.ATLAS_META = {
     mineral: ["https://world-minerals-atlas.vercel.app/", "💎", "World Rocks and Minerals Atlas", "Minerals, rocks, gems, fossils and meteorites"],
     art: ["https://world-art-atlas.vercel.app/", "🎨", "World Art Atlas", "Paintings, sculptures, artists and museums"],
     transport: ["https://world-transport-atlas.vercel.app/", "🚆", "World Transport Atlas", "Planes, trains, ships, buses and more"],
-    travel: ["https://world-travel-atlas.vercel.app/", "🧳", "World Travel Atlas", "Cities, World Heritage Sites and natural wonders"]
+    travel: ["https://world-travel-atlas.vercel.app/", "🧳", "World Travel Atlas", "Cities, World Heritage Sites and natural wonders"],
+    holiday: ["https://world-holidays-atlas.vercel.app/", "🎉", "World Holidays Atlas", "Holidays, festivals and special days around the world"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1011,5 +1012,22 @@ window.ATLASES = [
   beach: { n: "Beaches", count: 363, min: 6, person: 0, f: ["Located in"] },
   island: { n: "Famous islands", count: 172, min: 60, person: 0, f: ["Area"] },
   ski: { n: "Ski resorts", count: 184, min: 8, person: 0, f: ["Located in"] }
+} },
+{ id: "holiday", search: "EDU_SEARCH", K: {
+    public: ["Public holidays", "🗓️", "#f472b6", "Holidays"],
+    national: ["National days", "🏳️", "#60a5fa", "Holidays"],
+    religious: ["Religious holidays", "🕯️", "#a78bfa", "Holidays"],
+    holiday: ["Holidays and celebrations", "🎉", "#facc15", "Holidays"],
+    worldday: ["International days", "🌍", "#34d399", "Special days"],
+    festival: ["Festivals", "🏮", "#fb923c", "Festivals"],
+    music: ["Music festivals", "🎸", "#f87171", "Festivals"]
+  }, G: ["Holidays", "Special days", "Festivals"], GI: { "Holidays": "🗓️", "Special days": "🌍", "Festivals": "🏮" }, GN: { "Holidays": "Public holidays, national days, religious holidays, holidays and celebrations", "Special days": "International days", "Festivals": "Festivals, music festivals" }, NUM: {}, T: {
+  public: { n: "Public holidays", count: 341, min: 5, person: 0, f: ["Date", "Country"] },
+  national: { n: "National days", count: 38, min: 5, person: 0, f: ["Date", "Country"] },
+  religious: { n: "Religious holidays", count: 142, min: 5, person: 0, f: ["Date", "Religion"] },
+  holiday: { n: "Holidays and celebrations", count: 401, min: 6, person: 0, f: ["Date", "Religion", "Country"] },
+  worldday: { n: "International days", count: 289, min: 6, person: 0, f: ["Date", "Organizer"] },
+  festival: { n: "Festivals", count: 223, min: 8, person: 0, f: ["Date", "Located in"] },
+  music: { n: "Music festivals", count: 145, min: 10, person: 0, f: ["Genre", "Located in"] }
 } },
 ];
