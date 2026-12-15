@@ -1,7 +1,7 @@
-/* All 43 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 44 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
-    cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, vehicle and spacecraft"],
+    cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
     media: ["https://world-media-atlas.vercel.app/", "🎬", "World Media Atlas", "Books, films, games, music and creators"],
     know: ["https://world-knowledge-atlas.vercel.app/", "🧠", "World Knowledge Atlas", "Maths, science, history, languages and more"],
     arch: ["https://world-architecture-atlas-zeta.vercel.app/", "🏛️", "World Architecture Atlas", "Buildings, houses, monuments and architects"],
@@ -42,7 +42,8 @@ window.ATLAS_META = {
     weld: ["https://world-welding-atlas.vercel.app/", "🔥", "World Welding Atlas", "Welding methods, metalwork and how-to guides"],
     space: ["https://world-space-atlas.vercel.app/", "🪐", "World Space Atlas", "Planets, stars, galaxies and space missions"],
     mineral: ["https://world-minerals-atlas.vercel.app/", "💎", "World Rocks and Minerals Atlas", "Minerals, rocks, gems, fossils and meteorites"],
-    art: ["https://world-art-atlas.vercel.app/", "🎨", "World Art Atlas", "Paintings, sculptures, artists and museums"]
+    art: ["https://world-art-atlas.vercel.app/", "🎨", "World Art Atlas", "Paintings, sculptures, artists and museums"],
+    transport: ["https://world-transport-atlas.vercel.app/", "🚆", "World Transport Atlas", "Planes, trains, ships, buses and more"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -947,5 +948,42 @@ window.ATLASES = [
   painter: { n: "Painters", count: 486, min: 40, person: 1, f: ["Movement", "Notable work"] },
   sculptor: { n: "Sculptors", count: 213, min: 25, person: 1, f: ["Movement", "Notable work"] },
   photographer: { n: "Photographers", count: 109, min: 25, person: 1, f: ["Notable work"] }
+} },
+{ id: "transport", search: "EDU_SEARCH", K: {
+    aircraft: ["Aircraft and airliners", "✈️", "#38bdf8", "Air"],
+    helicopter: ["Helicopters", "🚁", "#60a5fa", "Air"],
+    airport: ["Airports", "🛫", "#a5b4fc", "Air"],
+    train: ["Locomotives and trains", "🚆", "#f59e0b", "Rail"],
+    tram: ["Trams and trolleybuses", "🚋", "#fbbf24", "Rail"],
+    metro: ["Metro and rapid transit systems", "🚇", "#fb923c", "Rail"],
+    railline: ["Famous railway lines", "🛤️", "#fdba74", "Rail"],
+    ship: ["Ships and boats", "🚢", "#34d399", "Sea"],
+    submarine: ["Submarines", "🌊", "#2dd4bf", "Sea"],
+    bus: ["Buses and coaches", "🚌", "#f472b6", "Road"],
+    truck: ["Trucks", "🚚", "#c084fc", "Road"],
+    tractor: ["Tractors and farm machines", "🚜", "#84cc16", "Road"],
+    construction: ["Construction machines", "🏗️", "#eab308", "Road"],
+    emergency: ["Emergency vehicles", "🚒", "#ef4444", "Road"],
+    special: ["Special vehicles", "🛸", "#a78bfa", "Road"],
+    bicycle: ["Bicycles", "🚲", "#4ade80", "Road"],
+    military: ["Military vehicles and tanks", "🪖", "#a3a3a3", "Military"]
+  }, G: ["Air", "Rail", "Sea", "Road", "Military"], GI: { "Air": "✈️", "Rail": "🚆", "Sea": "🚢", "Road": "🚌", "Military": "🪖" }, GN: { "Air": "Aircraft and airliners, helicopters, airports", "Rail": "Locomotives and trains, trams and trolleybuses, metro and rapid transit systems, famous railway lines", "Sea": "Ships and boats, submarines", "Road": "Buses and coaches, trucks, tractors and farm machines, construction machines, emergency vehicles, special vehicles, bicycles", "Military": "Military vehicles and tanks" }, NUM: {}, T: {
+  aircraft: { n: "Aircraft and airliners", count: 1500, min: 1, person: 0, f: ["Maker"] },
+  helicopter: { n: "Helicopters", count: 332, min: 1, person: 0, f: ["Maker"] },
+  airport: { n: "Airports", count: 389, min: 30, person: 0, f: ["City", "Operator", "Passengers"] },
+  train: { n: "Locomotives and trains", count: 1500, min: 1, person: 0, f: ["Maker"] },
+  tram: { n: "Trams and trolleybuses", count: 600, min: 1, person: 0, f: ["Maker"] },
+  metro: { n: "Metro and rapid transit systems", count: 212, min: 8, person: 0, f: ["City", "Operator", "Stations"] },
+  railline: { n: "Famous railway lines", count: 81, min: 25, person: 0, f: ["Operator", "Length"] },
+  ship: { n: "Ships and boats", count: 1500, min: 1, person: 0, f: ["Maker"] },
+  submarine: { n: "Submarines", count: 500, min: 1, person: 0, f: ["Maker"] },
+  bus: { n: "Buses and coaches", count: 600, min: 1, person: 0, f: ["Maker"] },
+  truck: { n: "Trucks", count: 600, min: 1, person: 0, f: ["Maker"] },
+  tractor: { n: "Tractors and farm machines", count: 280, min: 1, person: 0, f: ["Maker"] },
+  construction: { n: "Construction machines", count: 58, min: 1, person: 0, f: ["Maker"] },
+  emergency: { n: "Emergency vehicles", count: 36, min: 1, person: 0, f: ["Maker"] },
+  special: { n: "Special vehicles", count: 264, min: 1, person: 0, f: ["Maker"] },
+  bicycle: { n: "Bicycles", count: 102, min: 1, person: 0, f: ["Maker"] },
+  military: { n: "Military vehicles and tanks", count: 800, min: 1, person: 0, f: ["Maker"] }
 } },
 ];
