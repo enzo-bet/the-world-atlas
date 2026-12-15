@@ -1,4 +1,4 @@
-/* All 49 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 50 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -48,7 +48,8 @@ window.ATLAS_META = {
     holiday: ["https://world-holidays-atlas.vercel.app/", "🎉", "World Holidays Atlas", "Holidays, festivals and special days around the world"],
     relig: ["https://world-religion-atlas.vercel.app/", "🕊️", "World Religion and Philosophy Atlas", "Faiths, scriptures, saints, philosophers and big ideas"],
     invent: ["https://world-inventions-atlas.vercel.app/", "💡", "World Inventions Atlas", "Inventions, tools, machines and the people who made them"],
-    math: ["https://world-math-atlas.vercel.app/", "🧮", "World Math Atlas", "Theorems, shapes, mathematicians and simple explainers"]
+    math: ["https://world-math-atlas.vercel.app/", "🧮", "World Math Atlas", "Theorems, shapes, mathematicians and simple explainers"],
+    disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1091,5 +1092,34 @@ window.ATLASES = [
   branch: { n: "Branches of mathematics", count: 120, min: 12, person: 0, f: ["Part of", "Studies"] },
   algorithm: { n: "Algorithms", count: 411, min: 3, person: 0, f: ["Inventor", "Field"] },
   mathematician: { n: "Mathematicians", count: 596, min: 30, person: 1, f: ["Known for", "Field", "Awards"] }
+} },
+{ id: "disaster", search: "EDU_SEARCH", K: {
+    earthquake: ["Earthquakes", "🌍", "#f97316", "Earth"],
+    tsunami: ["Tsunamis", "🌊", "#0ea5e9", "Earth"],
+    eruption: ["Volcanic eruptions", "🌋", "#ef4444", "Earth"],
+    landslide: ["Landslides and avalanches", "⛰️", "#a16207", "Earth"],
+    cyclone: ["Hurricanes, typhoons and cyclones", "🌀", "#38bdf8", "Weather"],
+    tornado: ["Tornadoes, storms and blizzards", "🌪️", "#94a3b8", "Weather"],
+    flood: ["Floods", "💧", "#3b82f6", "Weather"],
+    wildfire: ["Wildfires", "🔥", "#f59e0b", "Weather"],
+    famine: ["Famines", "🌾", "#ca8a04", "People"],
+    outbreak: ["Epidemics and pandemics", "🦠", "#22c55e", "People"],
+    nuclear: ["Nuclear disasters", "☢️", "#facc15", "Accidents"],
+    aviation: ["Air disasters", "✈️", "#a78bfa", "Accidents"],
+    shipwreck: ["Shipwrecks and sea disasters", "🚢", "#60a5fa", "Accidents"]
+  }, G: ["Earth", "Weather", "People", "Accidents"], GI: { "Earth": "🌍", "Weather": "🌀", "People": "🌾", "Accidents": "☢️" }, GN: { "Earth": "Earthquakes, tsunamis, volcanic eruptions, landslides and avalanches", "Weather": "Hurricanes, typhoons and cyclones, tornadoes, storms and blizzards, floods, wildfires", "People": "Famines, epidemics and pandemics", "Accidents": "Nuclear disasters, air disasters, shipwrecks and sea disasters" }, NUM: {}, T: {
+  earthquake: { n: "Earthquakes", count: 554, min: 6, person: 0, f: ["Place", "Magnitude"] },
+  tsunami: { n: "Tsunamis", count: 16, min: 4, person: 0, f: ["Places hit"] },
+  eruption: { n: "Volcanic eruptions", count: 41, min: 4, person: 0, f: ["Volcano"] },
+  landslide: { n: "Landslides and avalanches", count: 60, min: 4, person: 0, f: ["Place"] },
+  cyclone: { n: "Hurricanes, typhoons and cyclones", count: 400, min: 8, person: 0, f: ["Places hit"] },
+  tornado: { n: "Tornadoes, storms and blizzards", count: 296, min: 4, person: 0, f: ["Places hit"] },
+  flood: { n: "Floods", count: 204, min: 6, person: 0, f: ["Places hit"] },
+  wildfire: { n: "Wildfires", count: 83, min: 4, person: 0, f: ["Places hit"] },
+  famine: { n: "Famines", count: 59, min: 6, person: 0, f: ["Location"] },
+  outbreak: { n: "Epidemics and pandemics", count: 83, min: 6, person: 0, f: ["Disease", "Location"] },
+  nuclear: { n: "Nuclear disasters", count: 3, min: 4, person: 0, f: ["Place"] },
+  aviation: { n: "Air disasters", count: 400, min: 10, person: 0, f: ["Aircraft", "Operator"] },
+  shipwreck: { n: "Shipwrecks and sea disasters", count: 300, min: 10, person: 0, f: ["Place"] }
 } },
 ];
