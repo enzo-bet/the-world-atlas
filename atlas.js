@@ -1,4 +1,4 @@
-/* All 52 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 53 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -51,7 +51,8 @@ window.ATLAS_META = {
     math: ["https://world-math-atlas.vercel.app/", "🧮", "World Math Atlas", "Theorems, shapes, mathematicians and simple explainers"],
     disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"],
     toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"],
-    hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"]
+    hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"],
+    dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1159,5 +1160,24 @@ window.ATLASES = [
   collect: { n: "Collecting", count: 27, min: 4, person: 0, f: ["Type of"] },
   outdoor: { n: "Outdoor activities", count: 37, min: 8, person: 0, f: ["Type of"] },
   dance: { n: "Dances and dance styles", count: 421, min: 10, person: 0, f: ["Type of", "Music"] }
+} },
+{ id: "dino", search: "EDU_SEARCH", K: {
+    dino: ["Dinosaurs", "🦖", "#84cc16", "Prehistoric animals"],
+    ptero: ["Pterosaurs", "🦅", "#f59e0b", "Prehistoric animals"],
+    marine: ["Prehistoric sea reptiles", "🐉", "#22d3ee", "Prehistoric animals"],
+    prehistoric: ["Other prehistoric life", "🦣", "#a78bfa", "Prehistoric animals"],
+    site: ["Fossil sites", "⛏️", "#fb923c", "Fossils and science"],
+    paleo: ["Paleontologists", "🧑‍🔬", "#94a3b8", "Fossils and science"],
+    museum: ["Natural history museums", "🏛️", "#f472b6", "Fossils and science"],
+    period: ["Geologic periods and eras", "⏳", "#eab308", "Fossils and science"]
+  }, G: ["Prehistoric animals", "Fossils and science"], GI: { "Prehistoric animals": "🦖", "Fossils and science": "⛏️" }, GN: { "Prehistoric animals": "Dinosaurs, pterosaurs, prehistoric sea reptiles, other prehistoric life", "Fossils and science": "Fossil sites, paleontologists, natural history museums, geologic periods and eras" }, NUM: {}, T: {
+  dino: { n: "Dinosaurs", count: 1680, min: 8, person: 0, f: ["Lived from", "Until", "Group"] },
+  ptero: { n: "Pterosaurs", count: 148, min: 5, person: 0, f: ["Lived from", "Until", "Group"] },
+  marine: { n: "Prehistoric sea reptiles", count: 219, min: 5, person: 0, f: ["Lived from", "Until", "Group"] },
+  prehistoric: { n: "Other prehistoric life", count: 965, min: 14, person: 0, f: ["Lived from", "Until", "Group"] },
+  site: { n: "Fossil sites", count: 96, min: 3, person: 0, f: ["Located in", "Age"] },
+  paleo: { n: "Paleontologists", count: 543, min: 10, person: 1, f: ["Known for", "Field"] },
+  museum: { n: "Natural history museums", count: 48, min: 12, person: 0, f: ["Located in"] },
+  period: { n: "Geologic periods and eras", count: 40, min: 10, person: 0, f: ["Part of", "Follows"] }
 } },
 ];
