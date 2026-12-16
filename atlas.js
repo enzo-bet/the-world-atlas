@@ -1,4 +1,4 @@
-/* All 58 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 59 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -57,7 +57,8 @@ window.ATLAS_META = {
     theatre: ["https://world-theatre-atlas.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"],
     ocean: ["https://world-ocean-atlas.vercel.app/", "🌊", "World Ocean Atlas", "Oceans, seas, islands, rivers, lakes and reefs"],
     science: ["https://world-science-atlas.vercel.app/", "🔬", "World Science Atlas", "Scientists, discoveries, theories, experiments and instruments"],
-    net: ["https://world-internet-atlas.vercel.app/", "🌐", "World Internet Atlas", "Social networks, browsers, apps, memes and the people who built the web"]
+    net: ["https://world-internet-atlas.vercel.app/", "🌐", "World Internet Atlas", "Social networks, browsers, apps, memes and the people who built the web"],
+    pet: ["https://world-pet-atlas.vercel.app/", "🐾", "World Pet Atlas", "Dog, cat, horse, rabbit and bird breeds, with pet care guides"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1289,5 +1290,22 @@ window.ATLASES = [
   malware: { n: "Computer viruses and malware", count: 76, min: 6, person: 0, f: ["Made by", "Targets"] },
   company: { n: "Tech companies", count: 104, min: 15, person: 0, f: ["Founded by", "Headquarters", "Products"] },
   coder: { n: "Computer scientists and programmers", count: 794, min: 15, person: 1, f: ["Known for", "Awards"] }
+} },
+{ id: "pet", search: "EDU_SEARCH", K: {
+    dogbreed: ["Dog breeds", "🐕", "#f59e0b", "Pets"],
+    catbreed: ["Cat breeds", "🐈", "#f472b6", "Pets"],
+    rabbit: ["Rabbit breeds", "🐇", "#e879f9", "Pets"],
+    pigeon: ["Pigeon breeds", "🕊️", "#94a3b8", "Pets"],
+    horsebreed: ["Horse breeds", "🐎", "#a16207", "Farm and stable"],
+    chicken: ["Chicken breeds", "🐔", "#4ade80", "Farm and stable"],
+    farmbreed: ["Farm animal breeds", "🐄", "#a3e635", "Farm and stable"]
+  }, G: ["Pets", "Farm and stable"], GI: { "Pets": "🐕", "Farm and stable": "🐎" }, GN: { "Pets": "Dog breeds, cat breeds, rabbit breeds, pigeon breeds", "Farm and stable": "Horse breeds, chicken breeds, farm animal breeds" }, NUM: {}, T: {
+  dogbreed: { n: "Dog breeds", count: 454, min: 12, person: 0, f: ["Group", "Recognised by"] },
+  catbreed: { n: "Cat breeds", count: 94, min: 8, person: 0, f: ["Group"] },
+  rabbit: { n: "Rabbit breeds", count: 63, min: 4, person: 0, f: ["Breed of"] },
+  pigeon: { n: "Pigeon breeds", count: 105, min: 4, person: 0, f: ["Breed of"] },
+  horsebreed: { n: "Horse breeds", count: 164, min: 10, person: 0, f: ["Group"] },
+  chicken: { n: "Chicken breeds", count: 141, min: 5, person: 0, f: ["Breed of"] },
+  farmbreed: { n: "Farm animal breeds", count: 69, min: 10, person: 0, f: ["Group"] }
 } },
 ];
