@@ -1,4 +1,4 @@
-/* All 59 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 60 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -58,7 +58,8 @@ window.ATLAS_META = {
     ocean: ["https://world-ocean-atlas.vercel.app/", "🌊", "World Ocean Atlas", "Oceans, seas, islands, rivers, lakes and reefs"],
     science: ["https://world-science-atlas.vercel.app/", "🔬", "World Science Atlas", "Scientists, discoveries, theories, experiments and instruments"],
     net: ["https://world-internet-atlas.vercel.app/", "🌐", "World Internet Atlas", "Social networks, browsers, apps, memes and the people who built the web"],
-    pet: ["https://world-pet-atlas.vercel.app/", "🐾", "World Pet Atlas", "Dog, cat, horse, rabbit and bird breeds, with pet care guides"]
+    pet: ["https://world-pet-atlas.vercel.app/", "🐾", "World Pet Atlas", "Dog, cat, horse, rabbit and bird breeds, with pet care guides"],
+    castle: ["https://world-castle-atlas.vercel.app/", "🏰", "World Castle Atlas", "Castles, palaces, forts, châteaux and city walls"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1307,5 +1308,20 @@ window.ATLASES = [
   horsebreed: { n: "Horse breeds", count: 164, min: 10, person: 0, f: ["Group"] },
   chicken: { n: "Chicken breeds", count: 141, min: 5, person: 0, f: ["Breed of"] },
   farmbreed: { n: "Farm animal breeds", count: 69, min: 10, person: 0, f: ["Group"] }
+} },
+{ id: "castle", search: "EDU_SEARCH", K: {
+    castle: ["Castles", "🏰", "#a78bfa", "Castles"],
+    ruin: ["Castle ruins", "🧱", "#94a3b8", "Castles"],
+    chateau: ["Châteaux and manor houses", "🏡", "#f472b6", "Palaces and houses"],
+    palace: ["Palaces", "👑", "#f59e0b", "Palaces and houses"],
+    fort: ["Forts and citadels", "🛡️", "#fb923c", "Defences"],
+    walls: ["City walls and gates", "🚪", "#a16207", "Defences"]
+  }, G: ["Castles", "Palaces and houses", "Defences"], GI: { "Castles": "🏰", "Palaces and houses": "🏡", "Defences": "🛡️" }, GN: { "Castles": "Castles, castle ruins", "Palaces and houses": "Châteaux and manor houses, palaces", "Defences": "Forts and citadels, city walls and gates" }, NUM: {}, T: {
+  castle: { n: "Castles", count: 1144, min: 10, person: 0, f: ["Located in", "Style"] },
+  ruin: { n: "Castle ruins", count: 355, min: 5, person: 0, f: ["Located in"] },
+  chateau: { n: "Châteaux and manor houses", count: 412, min: 8, person: 0, f: ["Located in", "Style"] },
+  palace: { n: "Palaces", count: 652, min: 10, person: 0, f: ["Located in", "Style", "Architect"] },
+  fort: { n: "Forts and citadels", count: 659, min: 8, person: 0, f: ["Located in"] },
+  walls: { n: "City walls and gates", count: 244, min: 8, person: 0, f: ["Located in"] }
 } },
 ];
