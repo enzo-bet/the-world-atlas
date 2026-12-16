@@ -5,7 +5,7 @@
   window.__atlasMobile = true;
 
   var KEY = "atlas-settings";
-  var S = { text: 100, view: "auto", hideHeader: true, motion: "auto", pics: true };
+  var S = { text: 100, view: "auto", hideHeader: true, motion: "auto", pics: true, kids: false };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) S[k] = saved[k]; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -68,11 +68,24 @@
   (document.head || root).appendChild(st);
 
   /* ---------- apply settings ---------- */
+  var MATURE = /\b(wars?|warfare|battles?|sieges?|massacres?|genocides?|terror\w*|weapons?|firearms?|guns?|rifles?|bombs?|missiles?|crimes?|criminals?|murder\w*|killers?|assassin\w*|executions?|prisons?|torture|drugs?|narcotics?|cocktails?|beers?|wines?|spirits|liquors?|whisk\w*|vodka|rum|gin|sake|alcohol\w*|brewer\w*|distiller\w*|tobacco|cigars?|cannabis|sex\w*|erotic|nud\w*|horror|slasher|epidemics?|pandemics?|plagues?|poisons?|deaths?|disasters?|crash\w*|shipwrecks?|attacks?|military|armies|army|conflicts?)\b/i;
+  function kidsCss() {
+    var el = document.getElementById("m-kidscss"); if (!S.kids) { if (el) el.textContent = ""; return; }
+    if (!el) { el = document.createElement("style"); el.id = "m-kidscss"; (document.head || root).appendChild(el); }
+    var K = (window.MA && MA.KINDS) || {}, hide = [];
+    Object.keys(K).forEach(function (k) { if (MATURE.test(k + " " + (K[k][0] || ""))) hide.push(k); });
+    var css = "html.m-kids{font-size:112%}html.m-kids .card .pic{aspect-ratio:1/1}html.m-kids .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}";
+    hide.forEach(function (k) { css += "html.m-kids .k-" + k + ",html.m-kids [data-k=\"" + k + "\"]:not(#m-x),html.m-kids a[href*=\"kind=" + k + "&\"],html.m-kids a[href$=\"kind=" + k + "\"]{display:none!important}"; });
+    if (/alcohol|drinks|beer|wine/i.test(location.hostname + " " + document.title)) css += "html.m-kids body>*:not(#m-bar):not(#m-sheet):not(#m-shade):not(#m-gear){filter:blur(14px);pointer-events:none}html.m-kids body::before{content:\"This atlas is about alcoholic drinks and is for adults. Turn off Kids mode in Settings to see it.\";position:fixed;z-index:9;inset:40% 10% auto;text-align:center;font:700 20px sans-serif;color:#fff;background:#222a;padding:20px;border-radius:16px}";
+    el.textContent = css;
+  }
+  window.addEventListener("load", function () { if (S.kids) kidsCss(); });
   function apply() {
     root.style.zoom = S.text === 100 ? "" : String(S.text / 100);
     var reduce = S.motion === "reduce" || (S.motion === "auto" && matchMedia("(prefers-reduced-motion: reduce)").matches);
     root.classList.toggle("m-reduce", reduce);
     root.classList.toggle("m-nopics", !S.pics);
+    root.classList.toggle("m-kids", !!S.kids); kidsCss();
     root.classList.toggle("m-desktop", S.view === "desktop");
     root.classList.toggle("m-on", S.view !== "desktop");
     var vp = document.querySelector("meta[name=viewport]");
@@ -236,7 +249,7 @@
         if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; renderInstall(); }); }
         return;
       } else if (b.id === "m-reset") {
-        S = { text: 100, view: "auto", hideHeader: true, motion: "auto", pics: true };
+        S = { text: 100, view: "auto", hideHeader: true, motion: "auto", pics: true, kids: false };
       } else if (b.id === "m-close") {
         closeSheet(); return;
       } else return;
@@ -278,6 +291,7 @@
       '<div class="m-row"><div class="m-lab">Layout</div>' + seg("view", [["auto", "Fit my screen"], ["desktop", "Desktop site"]], S.view) + '<div class="m-hint">Desktop site shows the full computer layout on a phone.</div></div>' +
       '<div class="m-row"><div class="m-lab">Hide the top bar while scrolling ' + sw("hideHeader", S.hideHeader) + '</div><div class="m-hint">More room to read on phones. Scroll up to bring it back.</div></div>' +
       '<div class="m-row"><div class="m-lab">Show pictures ' + sw("pics", S.pics) + '</div><div class="m-hint">Turn off to save mobile data.</div></div>' +
+      '<div class="m-row"><div class="m-lab">Kids mode ' + sw("kids", S.kids) + '</div><div class="m-hint">Bigger pictures and text, and hides lists about wars, crimes, weapons, alcohol and other grown-up topics.</div></div>' +
       '<div class="m-row"><div class="m-lab">Animations</div>' + seg("motion", [["auto", "Auto"], ["full", "On"], ["reduce", "Off"]], S.motion) + "</div>" +
       '<div class="m-row"><div class="m-lab">Get the app</div><div id="m-installbox"></div></div>' +
       '<div class="m-row"><button type="button" class="m-btn m-ghost" id="m-reset">Reset settings</button><button type="button" class="m-btn m-ghost" id="m-close">Done</button></div>';
