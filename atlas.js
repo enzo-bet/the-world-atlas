@@ -1,4 +1,4 @@
-/* All 57 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 58 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -56,7 +56,8 @@ window.ATLAS_META = {
     job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"],
     theatre: ["https://world-theatre-atlas.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"],
     ocean: ["https://world-ocean-atlas.vercel.app/", "🌊", "World Ocean Atlas", "Oceans, seas, islands, rivers, lakes and reefs"],
-    science: ["https://world-science-atlas.vercel.app/", "🔬", "World Science Atlas", "Scientists, discoveries, theories, experiments and instruments"]
+    science: ["https://world-science-atlas.vercel.app/", "🔬", "World Science Atlas", "Scientists, discoveries, theories, experiments and instruments"],
+    net: ["https://world-internet-atlas.vercel.app/", "🌐", "World Internet Atlas", "Social networks, browsers, apps, memes and the people who built the web"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1261,5 +1262,32 @@ window.ATLASES = [
   instrument: { n: "Scientific instruments", count: 168, min: 15, person: 0, f: ["Inventor"] },
   constant: { n: "Physical constants", count: 46, min: 8, person: 0, f: ["Named after"] },
   unit: { n: "Units of measurement", count: 49, min: 10, person: 0, f: ["Measures", "System"] }
+} },
+{ id: "net", search: "EDU_SEARCH", K: {
+    social: ["Social networks and online services", "💬", "#6366f1", "On the web"],
+    online: ["Websites and online services", "🌐", "#818cf8", "On the web"],
+    search: ["Search engines", "🔍", "#22d3ee", "On the web"],
+    browser: ["Web browsers", "🧭", "#38bdf8", "On the web"],
+    meme: ["Internet memes", "😹", "#f472b6", "On the web"],
+    software: ["Software and apps", "📱", "#4ade80", "Software"],
+    os: ["Operating systems", "🖥️", "#a3e635", "Software"],
+    lang: ["Programming languages", "⌨️", "#facc15", "Software"],
+    standard: ["Standards, protocols and file formats", "📄", "#94a3b8", "Software"],
+    malware: ["Computer viruses and malware", "🦠", "#f43f5e", "Software"],
+    company: ["Tech companies", "🏢", "#fb923c", "People and companies"],
+    coder: ["Computer scientists and programmers", "🧑‍💻", "#c084fc", "People and companies"]
+  }, G: ["On the web", "Software", "People and companies"], GI: { "On the web": "💬", "Software": "📱", "People and companies": "🏢" }, GN: { "On the web": "Social networks and online services, websites and online services, search engines, web browsers, internet memes", "Software": "Software and apps, operating systems, programming languages, standards, protocols and file formats, computer viruses and malware", "People and companies": "Tech companies, computer scientists and programmers" }, NUM: {}, T: {
+  social: { n: "Social networks and online services", count: 95, min: 15, person: 0, f: ["Owner", "Founded by"] },
+  online: { n: "Social networks and online services", count: 26, min: 20, person: 0, f: ["Owner", "Founded by"] },
+  search: { n: "Search engines", count: 33, min: 8, person: 0, f: ["Owner"] },
+  browser: { n: "Web browsers", count: 97, min: 10, person: 0, f: ["Developer"] },
+  meme: { n: "Internet memes", count: 128, min: 6, person: 0, f: ["Created by"] },
+  software: { n: "Software and apps", count: 315, min: 25, person: 0, f: ["Developer", "Runs on", "Written in"] },
+  os: { n: "Operating systems", count: 362, min: 8, person: 0, f: ["Developer", "Written in", "Based on"] },
+  lang: { n: "Programming languages", count: 260, min: 10, person: 0, f: ["Paradigm", "Designed by", "Influenced by"] },
+  standard: { n: "Standards, protocols and file formats", count: 417, min: 15, person: 0, f: ["Developer", "Part of"] },
+  malware: { n: "Computer viruses and malware", count: 76, min: 6, person: 0, f: ["Made by", "Targets"] },
+  company: { n: "Tech companies", count: 104, min: 15, person: 0, f: ["Founded by", "Headquarters", "Products"] },
+  coder: { n: "Computer scientists and programmers", count: 794, min: 15, person: 1, f: ["Known for", "Awards"] }
 } },
 ];
