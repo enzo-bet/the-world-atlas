@@ -1,4 +1,4 @@
-/* All 56 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 57 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -55,7 +55,8 @@ window.ATLAS_META = {
     dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"],
     job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"],
     theatre: ["https://world-theatre-atlas.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"],
-    ocean: ["https://world-ocean-atlas.vercel.app/", "🌊", "World Ocean Atlas", "Oceans, seas, islands, rivers, lakes and reefs"]
+    ocean: ["https://world-ocean-atlas.vercel.app/", "🌊", "World Ocean Atlas", "Oceans, seas, islands, rivers, lakes and reefs"],
+    science: ["https://world-science-atlas.vercel.app/", "🔬", "World Science Atlas", "Scientists, discoveries, theories, experiments and instruments"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1233,5 +1234,32 @@ window.ATLASES = [
   river: { n: "Rivers", count: 677, min: 35, person: 0, f: ["Flows into", "Source"] },
   lake: { n: "Lakes", count: 335, min: 25, person: 0, f: ["Outflow"] },
   waterfall: { n: "Waterfalls", count: 219, min: 12, person: 0, f: ["Located in", "Height"] }
+} },
+{ id: "science", search: "EDU_SEARCH", K: {
+    physicist: ["Physicists", "⚛️", "#22d3ee", "Scientists"],
+    chemist: ["Chemists", "⚗️", "#4ade80", "Scientists"],
+    biologist: ["Biologists", "🧬", "#a3e635", "Scientists"],
+    nobel: ["Nobel Prize winners in science", "🏅", "#facc15", "Scientists"],
+    branch: ["Branches of science", "🌳", "#a78bfa", "Ideas"],
+    theory: ["Scientific theories", "💡", "#f472b6", "Ideas"],
+    law: ["Laws, equations and constants of science", "📐", "#fb923c", "Ideas"],
+    phenomenon: ["Natural phenomena", "🌀", "#60a5fa", "Ideas"],
+    experiment: ["Famous experiments", "🧪", "#f43f5e", "Tools and tests"],
+    instrument: ["Scientific instruments", "🔭", "#38bdf8", "Tools and tests"],
+    constant: ["Physical constants", "🔢", "#94a3b8", "Tools and tests"],
+    unit: ["Units of measurement", "📏", "#eab308", "Tools and tests"]
+  }, G: ["Scientists", "Ideas", "Tools and tests"], GI: { "Scientists": "⚛️", "Ideas": "🌳", "Tools and tests": "🧪" }, GN: { "Scientists": "Physicists, chemists, biologists, nobel prize winners in science", "Ideas": "Branches of science, scientific theories, laws, equations and constants of science, natural phenomena", "Tools and tests": "Famous experiments, scientific instruments, physical constants, units of measurement" }, NUM: {}, T: {
+  physicist: { n: "Physicists", count: 626, min: 30, person: 1, f: ["Known for", "Field"] },
+  chemist: { n: "Chemists", count: 166, min: 30, person: 1, f: ["Known for", "Field"] },
+  biologist: { n: "Biologists", count: 302, min: 28, person: 1, f: ["Known for", "Field"] },
+  nobel: { n: "Nobel Prize winners in science", count: 665, min: 20, person: 0, f: ["Field", "Known for"] },
+  branch: { n: "Branches of science", count: 163, min: 15, person: 0, f: ["Part of"] },
+  theory: { n: "Scientific theories", count: 565, min: 5, person: 0, f: ["Field", "Proposed by"] },
+  law: { n: "Laws, equations and constants of science", count: 329, min: 3, person: 0, f: ["Field", "Named after", "Discovered by"] },
+  phenomenon: { n: "Natural phenomena", count: 128, min: 10, person: 0, f: ["Studied by"] },
+  experiment: { n: "Famous experiments", count: 129, min: 3, person: 0, f: ["Field", "Performed by"] },
+  instrument: { n: "Scientific instruments", count: 168, min: 15, person: 0, f: ["Inventor"] },
+  constant: { n: "Physical constants", count: 46, min: 8, person: 0, f: ["Named after"] },
+  unit: { n: "Units of measurement", count: 49, min: 10, person: 0, f: ["Measures", "System"] }
 } },
 ];
