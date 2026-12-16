@@ -54,7 +54,7 @@ window.ATLAS_META = {
     hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"],
     dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"],
     job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"],
-    theatre: ["https://world-theatre-atlas.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"]
+    theatre: ["https://world-theatre-atlas-sandy.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
