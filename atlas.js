@@ -1,4 +1,4 @@
-/* All 54 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 55 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -53,7 +53,8 @@ window.ATLAS_META = {
     toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"],
     hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"],
     dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"],
-    job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"]
+    job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"],
+    theatre: ["https://world-theatre-atlas.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1191,5 +1192,24 @@ window.ATLASES = [
   major: { n: "What to study", count: 313, min: 12, person: 0, f: ["Part of"] },
   degree: { n: "Degrees and qualifications", count: 72, min: 8, person: 0, f: ["Awarded by"] },
   union: { n: "Trade unions", count: 45, min: 10, person: 0, f: ["Founded by", "Headquarters"] }
+} },
+{ id: "theatre", search: "EDU_SEARCH", K: {
+    stage: ["Musicals, plays, operas and ballets", "🎭", "#f43f5e", "Shows and places"],
+    venue: ["Theatres and opera houses", "🏛️", "#facc15", "Shows and places"],
+    company: ["Theatre and ballet companies", "🎪", "#fb923c", "Shows and places"],
+    playwright: ["Playwrights", "✍️", "#a78bfa", "People of the stage"],
+    actor: ["Stage actors", "🎬", "#38bdf8", "People of the stage"],
+    singer: ["Opera singers", "🎤", "#f472b6", "People of the stage"],
+    dancer: ["Ballet dancers and choreographers", "🩰", "#e879f9", "People of the stage"],
+    director: ["Theatre directors", "📣", "#94a3b8", "People of the stage"]
+  }, G: ["Shows and places", "People of the stage"], GI: { "Shows and places": "🎭", "People of the stage": "✍️" }, GN: { "Shows and places": "Musicals, plays, operas and ballets, theatres and opera houses, theatre and ballet companies", "People of the stage": "Playwrights, stage actors, opera singers, ballet dancers and choreographers, theatre directors" }, NUM: {}, T: {
+  stage: { n: "Musicals, plays, operas and ballets", count: 3648, min: 3, person: 0, f: ["Writer", "Composer"] },
+  venue: { n: "Theatres and opera houses", count: 431, min: 10, person: 0, f: ["Located in", "Architect"] },
+  company: { n: "Theatre and ballet companies", count: 47, min: 8, person: 0, f: ["Based in"] },
+  playwright: { n: "Playwrights", count: 1899, min: 18, person: 1, f: ["Notable work", "Movement"] },
+  actor: { n: "Stage actors", count: 3454, min: 22, person: 1, f: ["Notable work"] },
+  singer: { n: "Opera singers", count: 352, min: 18, person: 1, f: ["Voice type"] },
+  dancer: { n: "Ballet dancers and choreographers", count: 284, min: 15, person: 1, f: ["Notable work"] },
+  director: { n: "Theatre directors", count: 876, min: 12, person: 1, f: ["Notable work"] }
 } },
 ];
