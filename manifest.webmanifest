@@ -1,7 +1,7 @@
 {
   "name": "The World Atlas",
   "short_name": "The World Atlas",
-  "description": "All 55 World Atlases in one free site: search hundreds of thousands of entries at once, from history, science, films, music, games, sports, food, animals, plants, myths, weather, buildings, technology, cars, money, brands, fashion and health, each with its Wikipedia article and related entries.",
+  "description": "All 56 World Atlases in one free site: search hundreds of thousands of entries at once, from history, science, films, music, games, sports, food, animals, plants, myths, weather, buildings, technology, cars, money, brands, fashion and health, each with its Wikipedia article and related entries.",
   "id": "/",
   "start_url": "/?source=app",
   "scope": "/",

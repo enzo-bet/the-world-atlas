@@ -1,4 +1,4 @@
-/* All 55 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 56 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -54,7 +54,8 @@ window.ATLAS_META = {
     hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"],
     dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"],
     job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"],
-    theatre: ["https://world-theatre-atlas-sandy.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"]
+    theatre: ["https://world-theatre-atlas.vercel.app/", "🎭", "World Theatre Atlas", "Plays, musicals, opera, ballet and the people who make them"],
+    ocean: ["https://world-ocean-atlas.vercel.app/", "🌊", "World Ocean Atlas", "Oceans, seas, islands, rivers, lakes and reefs"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1211,5 +1212,26 @@ window.ATLASES = [
   singer: { n: "Opera singers", count: 352, min: 18, person: 1, f: ["Voice type"] },
   dancer: { n: "Ballet dancers and choreographers", count: 284, min: 15, person: 1, f: ["Notable work"] },
   director: { n: "Theatre directors", count: 876, min: 12, person: 1, f: ["Notable work"] }
+} },
+{ id: "ocean", search: "EDU_SEARCH", K: {
+    sea: ["Oceans and seas", "🌊", "#0ea5e9", "Salt water"],
+    bay: ["Bays and gulfs", "🏖️", "#38bdf8", "Salt water"],
+    strait: ["Straits and channels", "⛴️", "#818cf8", "Salt water"],
+    reef: ["Coral reefs", "🪸", "#f472b6", "Salt water"],
+    island: ["Islands", "🏝️", "#2dd4bf", "Land in the water"],
+    archipelago: ["Archipelagos", "🗾", "#a3e635", "Land in the water"],
+    river: ["Rivers", "🏞️", "#60a5fa", "Fresh water"],
+    lake: ["Lakes", "💧", "#22d3ee", "Fresh water"],
+    waterfall: ["Waterfalls", "🌈", "#c084fc", "Fresh water"]
+  }, G: ["Salt water", "Land in the water", "Fresh water"], GI: { "Salt water": "🌊", "Land in the water": "🏝️", "Fresh water": "🏞️" }, GN: { "Salt water": "Oceans and seas, bays and gulfs, straits and channels, coral reefs", "Land in the water": "Islands, archipelagos", "Fresh water": "Rivers, lakes, waterfalls" }, NUM: {}, T: {
+  sea: { n: "Oceans and seas", count: 133, min: 10, person: 0, f: ["Part of", "Basin countries"] },
+  bay: { n: "Bays and gulfs", count: 352, min: 15, person: 0, f: ["Part of"] },
+  strait: { n: "Straits and channels", count: 182, min: 15, person: 0, f: ["Connects"] },
+  reef: { n: "Coral reefs", count: 15, min: 4, person: 0, f: ["Part of"] },
+  island: { n: "Islands", count: 811, min: 30, person: 0, f: ["Archipelago", "In body of water"] },
+  archipelago: { n: "Archipelagos", count: 215, min: 15, person: 0, f: ["In body of water"] },
+  river: { n: "Rivers", count: 677, min: 35, person: 0, f: ["Flows into", "Source"] },
+  lake: { n: "Lakes", count: 335, min: 25, person: 0, f: ["Outflow"] },
+  waterfall: { n: "Waterfalls", count: 219, min: 12, person: 0, f: ["Located in", "Height"] }
 } },
 ];
