@@ -1,4 +1,4 @@
-/* All 53 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
+/* All 54 World Atlases in one: what each atlas holds. Built from each atlas's own files; the entries themselves load from the atlases. */
 window.ATLAS_META = {
     money: ["https://www.worldmoneyatlas.com/", "💰", "World Money Atlas", "Coins, banknotes, gold and finance"],
     cars: ["https://world-car-atlas.vercel.app/", "🚗", "World Car Atlas", "Every car, motorcycle and scooter"],
@@ -52,7 +52,8 @@ window.ATLAS_META = {
     disaster: ["https://world-disasters-atlas.vercel.app/", "🌋", "World Disasters Atlas", "Earthquakes, storms, floods and other disasters, mapped, with safety guides"],
     toy: ["https://world-toys-atlas.vercel.app/", "🧸", "World Toys Atlas", "Toys, dolls, building sets, board games and puzzles"],
     hobby: ["https://world-hobbies-atlas.vercel.app/", "🎨", "World Hobbies Atlas", "Hobbies, crafts, collecting, outdoor activities and dance, with how-to guides"],
-    dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"]
+    dino: ["https://world-dinosaur-atlas.vercel.app/", "🦖", "World Dinosaur Atlas", "Dinosaurs, pterosaurs, sea reptiles, fossils and prehistoric life"],
+    job: ["https://world-jobs-atlas.vercel.app/", "💼", "World Jobs Atlas", "Jobs, careers, what to study and how to get hired"]
   };
 window.ATLASES = [
 { id: "know", search: "EDU_SEARCH", K: {
@@ -1179,5 +1180,16 @@ window.ATLASES = [
   paleo: { n: "Paleontologists", count: 543, min: 10, person: 1, f: ["Known for", "Field"] },
   museum: { n: "Natural history museums", count: 48, min: 12, person: 0, f: ["Located in"] },
   period: { n: "Geologic periods and eras", count: 40, min: 10, person: 0, f: ["Part of", "Follows"] }
+} },
+{ id: "job", search: "EDU_SEARCH", K: {
+    job: ["Jobs and professions", "💼", "#38bdf8", "Work"],
+    major: ["What to study", "🎓", "#a3e635", "Study"],
+    degree: ["Degrees and qualifications", "📜", "#facc15", "Study"],
+    union: ["Trade unions", "✊", "#f472b6", "Work"]
+  }, G: ["Work", "Study"], GI: { "Work": "💼", "Study": "🎓" }, GN: { "Work": "Jobs and professions, trade unions", "Study": "What to study, degrees and qualifications" }, NUM: {}, T: {
+  job: { n: "Jobs and professions", count: 751, min: 15, person: 0, f: ["Field", "Industry", "Uses"] },
+  major: { n: "What to study", count: 313, min: 12, person: 0, f: ["Part of"] },
+  degree: { n: "Degrees and qualifications", count: 72, min: 8, person: 0, f: ["Awarded by"] },
+  union: { n: "Trade unions", count: 45, min: 10, person: 0, f: ["Founded by", "Headquarters"] }
 } },
 ];
